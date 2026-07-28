@@ -1,0 +1,3669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Proceso Administrativo en la PYME Real — Curso profesional</title>
+<meta name="description" content="Curso profesional de proceso administrativo con enfoque ISO 9001 para PYMES. De practicante a arquitecto de una empresa clase mundial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#E9ECEE; --tarjeta:#FBFCFD; --acero:#0F1A22; --pizarra:#41535E;
+  --linea:#C6CFD4; --plano:#14486B; --senal:#F2B705; --oxido:#A63A22; --verde:#2E6B4F;
+  --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  --cond:"IBM Plex Sans Condensed","Archivo Narrow","Arial Narrow",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"DejaVu Sans Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{
+  margin:0;background:var(--papel);color:var(--acero);
+  font-family:var(--serif);font-size:17px;line-height:1.66;
+  background-image:linear-gradient(var(--linea) 1px,transparent 1px),linear-gradient(90deg,var(--linea) 1px,transparent 1px);
+  background-size:26px 26px;background-position:-1px -1px;
+}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(120% 80% at 50% 0%,transparent 40%,var(--papel) 100%);pointer-events:none;z-index:0}
+.envoltura{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:0 20px 80px}
+::selection{background:var(--senal);color:var(--acero)}
+:focus-visible{outline:3px solid var(--plano);outline-offset:3px}
+
+/* ---------- portada ---------- */
+.hoja{position:relative;margin:34px 0 26px;padding:44px 40px 38px;background:var(--tarjeta);
+  border:1px solid var(--linea);box-shadow:0 1px 0 var(--linea),0 18px 40px -32px rgba(15,26,34,.6)}
+.hoja::after{content:"";position:absolute;left:0;right:0;top:0;height:7px;
+  background:repeating-linear-gradient(115deg,var(--senal) 0 14px,var(--acero) 14px 28px)}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--pizarra);margin:0 0 18px}
+h1{font-family:var(--cond);font-weight:700;font-size:clamp(2.1rem,5.6vw,3.7rem);line-height:1.02;
+  letter-spacing:-.015em;text-transform:uppercase;margin:0 0 14px;max-width:16ch}
+h1 em{font-style:normal;color:var(--plano);display:block}
+.subtitulo{font-family:var(--cond);font-weight:500;font-size:clamp(1rem,2.1vw,1.22rem);color:var(--pizarra);margin:0 0 26px;max-width:60ch}
+.datos{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.dato{flex:1 1 120px;padding:14px 18px 12px;border-right:1px dashed var(--linea)}
+.dato:last-child{border-right:0}
+.dato b{display:block;font-family:var(--mono);font-size:1.35rem;font-weight:600;letter-spacing:-.02em}
+.dato span{font-family:var(--cond);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--pizarra)}
+.sello{position:absolute;top:26px;right:26px;transform:rotate(-7deg);color:var(--oxido);
+  border:2.5px solid currentColor;border-radius:3px;padding:7px 12px 5px;font-family:var(--cond);font-weight:700;
+  font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.85;box-shadow:inset 0 0 0 2px rgba(166,58,34,.25)}
+@media(max-width:720px){.sello{display:none}.hoja{padding:36px 22px 30px}}
+
+/* ---------- carta ---------- */
+.carta{margin:0 0 26px;padding:34px 40px;background:var(--tarjeta);border:1px solid var(--linea);border-left:5px solid var(--plano)}
+.carta .rotulo,.uso .rotulo{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--plano);margin:0 0 14px}
+.carta p:first-of-type{font-size:1.06rem}
+.firma{font-family:var(--cond);text-transform:uppercase;letter-spacing:.16em;font-size:12px;color:var(--pizarra);margin-top:22px;padding-top:14px;border-top:1px dashed var(--linea)}
+@media(max-width:720px){.carta{padding:26px 20px}}
+
+/* ---------- regla / índice ---------- */
+.regla{position:sticky;top:0;z-index:20;margin:0 0 26px;background:var(--acero);color:#EEF2F4;
+  border:1px solid var(--acero);box-shadow:0 12px 26px -20px rgba(15,26,34,.9)}
+.medidor{position:relative;height:22px;border-bottom:1px solid rgba(255,255,255,.14);overflow:hidden}
+.relleno{position:absolute;inset:0 auto 0 0;width:0%;background:var(--senal);transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.ticks{position:absolute;inset:0;display:flex}
+.ticks i{flex:1;border-right:1px solid rgba(255,255,255,.28)}
+.ticks i:last-child{border-right:0}
+.medidor b{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.1em;font-weight:600;mix-blend-mode:difference;color:#fff}
+.mandos{display:flex;align-items:center;gap:10px;padding:9px 10px;flex-wrap:wrap}
+.chips{display:flex;gap:5px;overflow-x:auto;flex:1;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-width:34px;height:30px;padding:0 8px;border:1px solid rgba(255,255,255,.22);background:transparent;
+  color:#DCE3E7;font-family:var(--mono);font-size:12px;font-weight:500;cursor:pointer;transition:.16s}
+.chip:hover{background:rgba(255,255,255,.1);color:#fff}
+.chip.hecho{background:var(--senal);border-color:var(--senal);color:var(--acero);font-weight:600}
+.chip.activo{outline:2px solid var(--senal);outline-offset:-2px}
+.mando{border:1px solid rgba(255,255,255,.22);background:transparent;color:#DCE3E7;font-family:var(--cond);
+  text-transform:uppercase;letter-spacing:.12em;font-size:11px;height:30px;padding:0 12px;cursor:pointer;white-space:nowrap}
+.mando:hover{background:rgba(255,255,255,.1);color:#fff}
+@media(max-width:640px){.mando{flex:1}}
+
+/* ---------- acordeón ---------- */
+.bloque{margin:0 0 12px}
+.modulo{background:var(--tarjeta);border:1px solid var(--linea);transition:box-shadow .2s}
+.modulo[open]{box-shadow:0 22px 44px -34px rgba(15,26,34,.75)}
+.placa{list-style:none;display:flex;align-items:stretch;gap:0;cursor:pointer;position:relative}
+.placa::-webkit-details-marker{display:none}
+.placa:hover .placa-titulo{color:var(--plano)}
+.placa-num{flex:0 0 82px;display:grid;place-items:center;background:var(--plano);color:#fff;
+  font-family:var(--mono);font-weight:600;font-size:1.15rem;letter-spacing:.02em}
+.bloque--final .placa-num{background:var(--oxido)}
+.bloque--anexos .placa-num{background:var(--verde);font-size:.95rem}
+.placa-txt{flex:1;padding:16px 18px;min-width:0}
+.placa-fase{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--pizarra);margin-bottom:3px}
+.placa-titulo{display:block;font-family:var(--cond);font-weight:600;font-size:clamp(1.02rem,2.3vw,1.3rem);line-height:1.2;transition:color .16s}
+.placa-meta{flex:0 0 auto;display:flex;align-items:center;gap:14px;padding:0 16px 0 8px}
+.min{font-family:var(--mono);font-size:11px;color:var(--pizarra);letter-spacing:.04em}
+@media(max-width:560px){.min{display:none}.placa-num{flex-basis:60px;font-size:1rem}}
+.signo{position:relative;width:22px;height:22px;border:1px solid var(--linea);flex:0 0 auto}
+.signo::before,.signo::after{content:"";position:absolute;background:var(--acero);transition:transform .25s ease,opacity .25s ease}
+.signo::before{left:5px;right:5px;top:10px;height:2px}
+.signo::after{top:5px;bottom:5px;left:10px;width:2px}
+.modulo[open] .signo::after{transform:scaleY(0);opacity:0}
+.modulo[open] .signo{background:var(--senal);border-color:var(--senal)}
+.cuerpo{border-top:1px solid var(--linea)}
+.cinta{height:6px;background:repeating-linear-gradient(115deg,var(--senal) 0 12px,var(--acero) 12px 24px);
+  transform-origin:left;animation:cinta .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes cinta{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.modulo[open] .prosa{animation:abrir .34s ease both}
+@keyframes abrir{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.prosa{padding:30px 42px 8px;max-width:74ch}
+@media(max-width:720px){.prosa{padding:24px 20px 6px}}
+
+/* ---------- tipografía de contenido ---------- */
+.prosa>blockquote:first-child{margin-top:0}
+.prosa p{margin:0 0 1.05em}
+.sec{display:flex;align-items:baseline;gap:14px;font-family:var(--cond);font-weight:600;
+  font-size:1.42rem;line-height:1.18;letter-spacing:-.005em;margin:2.4em 0 .8em;padding-top:14px;border-top:1px solid var(--linea)}
+.prosa>.sec:first-child{margin-top:0;border-top:0;padding-top:0}
+.sec-num{flex:0 0 auto;font-family:var(--mono);font-size:.78rem;font-weight:600;color:#fff;background:var(--acero);
+  padding:4px 7px;letter-spacing:.02em;transform:translateY(-2px)}
+.sec-eval .sec-num{background:var(--verde)}
+.sec-anexo .sec-num{background:var(--oxido)}
+.sec-plain{padding-left:0}
+h3{font-family:var(--cond);font-weight:600;font-size:1.13rem;letter-spacing:.01em;margin:1.9em 0 .6em;color:var(--plano)}
+h4{font-family:var(--mono);font-size:.82rem;text-transform:uppercase;letter-spacing:.14em;color:var(--pizarra);margin:1.6em 0 .5em}
+strong{font-weight:600}
+em{font-style:italic}
+a{color:var(--plano);text-underline-offset:3px}
+blockquote{margin:1.6em 0;padding:4px 0 4px 22px;border-left:4px solid var(--senal);font-size:1.1rem;color:var(--pizarra)}
+blockquote p{margin:0}
+blockquote em{font-style:italic;color:var(--acero)}
+ul,ol{padding-left:1.25em;margin:0 0 1.15em}
+li{margin:.34em 0}
+li::marker{color:var(--plano);font-family:var(--mono);font-size:.9em}
+hr{border:0;height:1px;background:repeating-linear-gradient(90deg,var(--linea) 0 6px,transparent 6px 12px);margin:2.4em 0}
+code{font-family:var(--mono);font-size:.88em;background:#E4E9EC;padding:1px 5px;border:1px solid var(--linea)}
+.diagrama{margin:1.6em 0;overflow-x:auto;background:var(--acero);border:1px solid var(--acero)}
+.diagrama pre{margin:0;padding:20px 22px;color:#D9E1E6}
+.diagrama code{font-family:var(--mono);font-size:12.5px;line-height:1.5;background:none;border:0;padding:0;white-space:pre;color:inherit}
+.tabla{margin:1.7em 0;overflow-x:auto;border:1px solid var(--linea)}
+table{border-collapse:collapse;width:100%;min-width:460px;font-family:var(--cond);font-size:.95rem}
+th{background:var(--plano);color:#fff;text-align:left;font-weight:600;font-size:.78rem;letter-spacing:.12em;
+  text-transform:uppercase;padding:11px 14px;white-space:nowrap}
+td{padding:10px 14px;border-top:1px solid var(--linea);vertical-align:top}
+tbody tr:nth-child(even){background:#F1F4F5}
+td:first-child{font-weight:600}
+
+/* ---------- pie de módulo ---------- */
+.pie{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+  margin:34px 0 0;padding:16px 42px;border-top:1px solid var(--linea);background:#F3F5F6}
+@media(max-width:720px){.pie{padding:14px 20px}}
+.leido{display:flex;align-items:center;gap:10px;background:none;border:0;cursor:pointer;padding:6px 0;
+  font-family:var(--cond);text-transform:uppercase;letter-spacing:.13em;font-size:11.5px;color:var(--pizarra)}
+.casilla{width:19px;height:19px;border:1.5px solid var(--pizarra);display:grid;place-items:center;transition:.18s}
+.leido:hover .casilla{border-color:var(--plano)}
+.modulo[hecho] .casilla{background:var(--verde);border-color:var(--verde)}
+.modulo[hecho] .casilla::after{content:"✓";color:#fff;font-size:12px;line-height:1}
+.modulo[hecho] .leido-txt{color:var(--verde)}
+.arriba{font-family:var(--cond);text-transform:uppercase;letter-spacing:.13em;font-size:11.5px;text-decoration:none;color:var(--pizarra)}
+.arriba:hover{color:var(--plano)}
+
+/* ---------- cómo usar + cierre ---------- */
+.uso{margin:0 0 26px;padding:32px 40px;background:var(--tarjeta);border:1px solid var(--linea)}
+.cierre{margin:34px 0 0;padding:40px;background:var(--acero);color:#E6ECEF;border:1px solid var(--acero)}
+.cierre .rotulo{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--senal);margin:0 0 16px}
+.cierre h1,.cierre h2{color:#fff}
+.cierre strong{color:var(--senal)}
+.cierre em{color:#AFBCC4}
+.cierre hr{background:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 6px,transparent 6px 12px)}
+.cierre p:last-child{font-size:.86rem;color:#8FA0AA}
+@media(max-width:720px){.uso,.cierre{padding:26px 20px}}
+.creditos{margin:26px 0 0;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--pizarra);text-align:center}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+@media print{
+  body{background:#fff}
+  .regla,.pie,.sello{display:none}
+  .modulo,.hoja,.carta,.uso{border-color:#999;box-shadow:none;break-inside:auto}
+  .placa{break-after:avoid}
+  .cinta{display:none}
+  .prosa{max-width:none}
+}
+</style>
+</head>
+<body>
+<div class="envoltura">
+
+  <header class="hoja">
+    <div class="sello">Material de campo</div>
+    <p class="eyebrow">Manual de campo · Edición 2026</p>
+    <h1>El Proceso Administrativo <em>en la PYME real</em></h1>
+    <p class="subtitulo">Curso profesional con enfoque ISO — De practicante a arquitecto de una empresa clase mundial</p>
+    <div class="datos">
+      <div class="dato"><b>11</b><span>Módulos</span></div>
+      <div class="dato"><b>7</b><span>Anexos</span></div>
+      <div class="dato"><b>18,244</b><span>Palabras</span></div>
+      <div class="dato"><b>~91</b><span>Min. de lectura</span></div>
+      <div class="dato"><b>6</b><span>Meses de práctica</span></div>
+    </div>
+  </header>
+
+  <section class="carta">
+    <p class="rotulo">Carta al colega</p>
+    <div class="prosa" style="padding:0;max-width:70ch"><p>Colega:</p>
+<p>Antes de empezar, quiero decirte algo que nadie me dijo cuando yo tenía tu edad y llegaba con mi título de técnico bajo el brazo, convencido de que iba a arreglar la empresa en tres meses.</p>
+<p><strong>No vas a arreglar la empresa en tres meses.</strong> Y si lo intentas, te van a sacar.</p>
+<p>Lo que sí puedes hacer —y esto es lo que separa a los que llegan lejos de los que se quedan haciendo formatos toda la vida— es entender que una empresa es un organismo vivo, con historia, con miedos, con un dueño que hipotecó su casa para arrancarla y que no va a cambiar nada porque un practicante le mostró una matriz FODA bonita.</p>
+<p>Este curso está escrito con esa realidad en la cabeza. Te voy a dar la teoría completa, sí, con el rigor que necesitas para después seguir la ingeniería. Pero también te voy a dar lo que aprendí a los golpes: cuándo hablar, cuándo callarte, qué medir primero, cómo ganarte el derecho a proponer.</p>
+<p>Te lo escribo como se lo escribiría a un socio. Porque quiero que te vaya bien.</p></div>
+    <p class="firma">Un empresario que empezó donde estás tú</p>
+  </section>
+
+  <nav class="regla" id="regla" aria-label="Índice y progreso del curso">
+    <div class="medidor" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progreso del curso">
+      <div class="relleno"></div>
+      <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <b aria-live="polite">0 / 13 · 0%</b>
+    </div>
+    <div class="mandos">
+      <div class="chips"><button class="chip" type="button" data-target="m0" title="Mentalidad y los primeros 30 días">00</button><button class="chip" type="button" data-target="m1" title="Fundamentos del proceso administrativo">01</button><button class="chip" type="button" data-target="m2" title="Diagnóstico empresarial">02</button><button class="chip" type="button" data-target="m3" title="Planeación">03</button><button class="chip" type="button" data-target="m4" title="Organización">04</button><button class="chip" type="button" data-target="m5" title="Dirección">05</button><button class="chip" type="button" data-target="m6" title="Control">06</button><button class="chip" type="button" data-target="m7" title="ISO 9001 aplicada a la PYME">07</button><button class="chip" type="button" data-target="m8" title="Excelencia operacional: de &quot;funciona&quot; a &quot;clase mundial&quot;">08</button><button class="chip" type="button" data-target="m9" title="Gestión del cambio y hoja de ruta">09</button><button class="chip" type="button" data-target="m10" title="Tu carrera">10</button><button class="chip" type="button" data-target="final" title="Evaluación final del curso">★</button><button class="chip" type="button" data-target="anexos" title="Anexos: herramientas listas para usar">A–G</button></div>
+      <button class="mando" id="abrir" type="button">Abrir todo</button>
+      <button class="mando" id="cerrar" type="button">Cerrar todo</button>
+    </div>
+  </nav>
+
+  <section class="uso">
+    <p class="rotulo">Cómo usar este curso</p>
+    <div class="prosa" style="padding:0;max-width:none"><p><strong>Duración sugerida:</strong> 6 meses de práctica, dividida en 4 fases.
+<strong>Modalidad:</strong> Aprendizaje aplicado. Cada módulo tiene teoría, herramienta y tarea real en tu empresa.
+<strong>Requisito:</strong> Un cuaderno físico. No una app. Un cuaderno.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Tema</th>
+<th>Cuándo aplicarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Mentalidad y primeros 30 días</td>
+<td>Semana 1–4</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Fundamentos del proceso administrativo</td>
+<td>Semana 1–2 (estudio)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Diagnóstico empresarial</td>
+<td>Semana 2–8</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Planeación</td>
+<td>Mes 3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Organización</td>
+<td>Mes 3–4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Dirección</td>
+<td>Transversal</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Control</td>
+<td>Mes 4–5</td>
+</tr>
+<tr>
+<td>7</td>
+<td>ISO 9001:2015 en la PYME</td>
+<td>Mes 4–6</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Excelencia operacional</td>
+<td>Mes 5–6</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Gestión del cambio y hoja de ruta</td>
+<td>Transversal</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Tu carrera</td>
+<td>Cierre</td>
+</tr>
+<tr>
+<td>Anexos</td>
+<td>Herramientas listas para usar</td>
+<td>Siempre</td>
+</tr>
+</tbody>
+</table></div></div>
+  </section>
+
+  <main>
+
+<article class="bloque bloque--modulo" id="m0">
+  <details class="modulo" data-id="m0">
+    <summary class="placa">
+      <span class="placa-num">00</span>
+      <span class="placa-txt">
+        <span class="placa-fase">Preparación</span>
+        <span class="placa-titulo">Mentalidad y los primeros 30 días</span>
+      </span>
+      <span class="placa-meta">
+        <span class="min">3 min</span>
+        <span class="signo" aria-hidden="true"></span>
+      </span>
+    </summary>
+    <div class="cuerpo">
+      <div class="cinta" aria-hidden="true"></div>
+      <div class="prosa">
+        <blockquote>
+<p><em>"La primera semana no traes soluciones. Traes preguntas."</em></p>
+</blockquote>
+<h2 class="sec"><span class="sec-num">0.1</span><span>El error que comete el 90% de los practicantes</span></h2>
+<p>El técnico recién egresado llega con un martillo (la teoría) y ve clavos por todas partes. Detecta en tres días que:</p>
+<ul>
+<li>No hay organigrama.</li>
+<li>No hay descripciones de puesto.</li>
+<li>El inventario se lleva en un cuaderno.</li>
+<li>El dueño firma todos los cheques y aprueba hasta la compra de café.</li>
+</ul>
+<p>Y entonces comete el pecado capital: <strong>va y se lo dice al dueño.</strong></p>
+<p>Lo que el practicante ve como diagnóstico, el dueño lo escucha como acusación. Porque cada una de esas "fallas" es una decisión que él tomó, muchas veces por buenas razones que tú todavía no conoces.</p>
+<p><strong>Regla de oro:</strong> <em>Antes de decir "esto está mal", pregunta "¿por qué se hace así?" tres veces.</em> La tercera respuesta suele ser la verdadera.</p>
+<h2 class="sec"><span class="sec-num">0.2</span><span>Autoridad prestada vs. autoridad ganada</span></h2>
+<p>Cuando llegas, tienes <strong>autoridad prestada</strong>: la que te da el cargo, el título, el hecho de que el gerente te presentó en la reunión. Es frágil y se agota rápido.</p>
+<p>La <strong>autoridad ganada</strong> viene de tres fuentes, en este orden:</p>
+<ol>
+<li><strong>Utilidad demostrada.</strong> Resolviste un problema concreto que a alguien le dolía.</li>
+<li><strong>Confiabilidad.</strong> Dijiste que entregabas el martes y entregaste el lunes.</li>
+<li><strong>Criterio.</strong> Cuando opinas, tienes razón lo suficientemente seguido.</li>
+</ol>
+<p>No puedes saltarte pasos. Un practicante que opina antes de ser útil es ruido.</p>
+<h2 class="sec"><span class="sec-num">0.3</span><span>Plan de los primeros 30 días</span></h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Semana</th>
+<th>Objetivo</th>
+<th>Qué haces</th>
+<th>Qué NO haces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Observar</td>
+<td>Recorres todas las áreas. Escuchas. Anotas. Preguntas "¿cómo funciona esto?"</td>
+<td>Proponer nada</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Comprender</td>
+<td>Entrevistas informales. Pides ver documentos, reportes, facturas</td>
+<td>Criticar procesos</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Cuantificar</td>
+<td>Empiezas a medir: tiempos, volúmenes, costos, reprocesos</td>
+<td>Sacar conclusiones públicas</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Un quick win</td>
+<td>Resuelves UN problema pequeño y visible sin pedir permiso ni recursos</td>
+<td>Presentar un plan maestro</td>
+</tr>
+</tbody>
+</table></div>
+<h3>El quick win: tu credencial</h3>
+<p>Busca un problema que cumpla estas cuatro condiciones:</p>
+<ul>
+<li><strong>Le duele a alguien</strong> (idealmente a más de una persona).</li>
+<li><strong>Es barato de resolver</strong> (cero o casi cero inversión).</li>
+<li><strong>Es rápido</strong> (menos de dos semanas).</li>
+<li><strong>Es visible</strong> (la gente nota la diferencia).</li>
+</ul>
+<p>Ejemplos reales que he visto funcionar:</p>
+<ul>
+<li>Ordenar y rotular la bodega de insumos para que dejen de comprar lo que ya tienen.</li>
+<li>Armar una plantilla de cotización que le ahorra 40 minutos diarios al vendedor.</li>
+<li>Un formato simple de recepción de pedidos que elimina los reclamos por errores de despacho.</li>
+<li>Consolidar en una hoja los vencimientos de pagos, permisos y contratos.</li>
+</ul>
+<p>Cuando lo resuelvas, <strong>no lo anuncies tú.</strong> Deja que lo note el que se benefició. Que él lo cuente. Eso vale diez veces más.</p>
+<h2 class="sec"><span class="sec-num">0.4</span><span>El cuaderno de bitácora</span></h2>
+<p>Todos los días, al terminar, escribes tres cosas:</p>
+<ol>
+<li><strong>Qué observé</strong> (hechos, no interpretaciones).</li>
+<li><strong>Qué me sorprendió</strong> (aquí está el oro: la sorpresa marca la distancia entre la teoría y la realidad).</li>
+<li><strong>Qué pregunta me quedó.</strong></li>
+</ol>
+<p>Al final de tu práctica vas a tener 120 páginas que son, literalmente, tu diagnóstico. Y son evidencia para tu informe, para tu portafolio y para tu tesis de ingeniería.</p>
+<h2 class="sec"><span class="sec-num">0.5</span><span>Ética desde el día uno</span></h2>
+<p>Vas a ver cosas. Doble facturación, empleados sin contrato, pagos en efectivo, un jefe que grita, una norma de seguridad que se salta.</p>
+<p>Tres principios:</p>
+<ul>
+<li><strong>No participes.</strong> Nunca. Tu firma vale más que esta práctica.</li>
+<li><strong>No seas fiscal.</strong> No es tu rol denunciar a nadie internamente en tu primer mes.</li>
+<li><strong>Documenta y evalúa.</strong> Si es un tema de seguridad de las personas o un ilícito grave, escalas por el canal correcto o te retiras. Si es una mala práctica administrativa, la abordas después, con datos, en el módulo de control.</li>
+</ul>
+<p>Nadie construyó una carrera larga vendiendo su criterio barato.</p>
+      </div>
+      <div class="pie">
+        <button class="leido" type="button" data-id="m0">
+          <span class="casilla" aria-hidden="true"></span><span class="leido-txt">Marcar como estudiado</span>
+        </button>
+        <a class="arriba" href="#regla">Volver al índice ↑</a>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="bloque bloque--modulo" id="m1">
+  <details class="modulo" data-id="m1">
+    <summary class="placa">
+      <span class="placa-num">01</span>
+      <span class="placa-txt">
+        <span class="placa-fase">Fundamentos</span>
+        <span class="placa-titulo">Fundamentos del proceso administrativo</span>
+      </span>
+      <span class="placa-meta">
+        <span class="min">6 min</span>
+        <span class="signo" aria-hidden="true"></span>
+      </span>
+    </summary>
+    <div class="cuerpo">
+      <div class="cinta" aria-hidden="true"></div>
+      <div class="prosa">
+        <h2 class="sec"><span class="sec-num">1.1</span><span>¿Qué es administrar?</span></h2>
+<p><strong>Administrar es coordinar recursos escasos para lograr objetivos, a través de otras personas, en condiciones de incertidumbre.</strong></p>
+<p>Desmenucemos esa definición, porque cada palabra pesa:</p>
+<ul>
+<li><strong>Recursos escasos:</strong> si sobrara dinero, tiempo y gente, no habría administración. Habría reparto.</li>
+<li><strong>Objetivos:</strong> si no sabes a dónde vas, ninguna gestión es buena.</li>
+<li><strong>A través de otras personas:</strong> por eso la administración es 30% técnica y 70% humana.</li>
+<li><strong>Incertidumbre:</strong> por eso no es una ciencia exacta. Es una disciplina de decisión.</li>
+</ul>
+<h2 class="sec"><span class="sec-num">1.2</span><span>Los abuelos: de dónde viene todo esto</span></h2>
+<p>No estudias historia por nostalgia. La estudias porque <strong>cada teoría nació para resolver un problema, y ese problema todavía existe en alguna PYME.</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Pensador</th>
+<th>Aporte central</th>
+<th>Dónde lo verás en tu PYME</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Frederick Taylor</strong> (1911)</td>
+<td>Administración científica: estudiar el trabajo, estandarizar el mejor método</td>
+<td>El operario que hace la tarea de forma distinta cada vez</td>
+</tr>
+<tr>
+<td><strong>Henri Fayol</strong> (1916)</td>
+<td>Las funciones administrativas y los 14 principios. <strong>Es el padre del proceso administrativo</strong></td>
+<td>Todo este curso</td>
+</tr>
+<tr>
+<td><strong>Max Weber</strong></td>
+<td>Burocracia racional: reglas, jerarquía, mérito</td>
+<td>La PYME donde todo depende del criterio del dueño</td>
+</tr>
+<tr>
+<td><strong>Elton Mayo</strong> (Hawthorne)</td>
+<td>El factor humano importa más que las condiciones físicas</td>
+<td>La gente que rinde más cuando la escuchan</td>
+</tr>
+<tr>
+<td><strong>W. Edwards Deming</strong></td>
+<td>Calidad, variación, PHVA, "el 94% de los problemas son del sistema, no de la gente"</td>
+<td>Cuando quieran despedir al culpable en vez de arreglar el proceso</td>
+</tr>
+<tr>
+<td><strong>Peter Drucker</strong></td>
+<td>Administración por objetivos, el cliente define el negocio, gestión del conocimiento</td>
+<td>Cuando nadie sabe cuál es realmente el negocio</td>
+</tr>
+<tr>
+<td><strong>Michael Porter</strong></td>
+<td>Estrategia competitiva, cadena de valor, 5 fuerzas</td>
+<td>Cuando la PYME compite solo bajando precios</td>
+</tr>
+<tr>
+<td><strong>Eliyahu Goldratt</strong></td>
+<td>Teoría de restricciones: el sistema rinde lo que rinde su cuello de botella</td>
+<td>Cuando optimizan un área y el resultado global no mejora</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Los 14 principios de Fayol (versión útil)</h3>
+<p>No los memorices. Úsalos como lista de chequeo diagnóstico:</p>
+<ol>
+<li><strong>División del trabajo</strong> — ¿La gente se especializa o todos hacen de todo?</li>
+<li><strong>Autoridad y responsabilidad</strong> — ¿Quien responde por algo tiene poder para decidirlo?</li>
+<li><strong>Disciplina</strong> — ¿Las reglas se cumplen o se negocian caso a caso?</li>
+<li><strong>Unidad de mando</strong> — ¿Cada persona tiene un solo jefe?</li>
+<li><strong>Unidad de dirección</strong> — ¿Todos reman hacia el mismo objetivo?</li>
+<li><strong>Subordinación del interés particular al general</strong> — ¿Hay feudos de área?</li>
+<li><strong>Remuneración</strong> — ¿Es justa y percibida como justa? (son dos cosas distintas)</li>
+<li><strong>Centralización</strong> — ¿El dueño decide todo? ¿Cuánto se pierde en esperar su firma?</li>
+<li><strong>Jerarquía (cadena escalar)</strong> — ¿Existe? ¿Se respeta? ¿Hay puente de Fayol para urgencias?</li>
+<li><strong>Orden</strong> — Un lugar para cada cosa. (Esto es 5S ochenta años antes de Toyota)</li>
+<li><strong>Equidad</strong> — Trato justo, no idéntico.</li>
+<li><strong>Estabilidad del personal</strong> — ¿Cuál es la rotación? Formar gente y perderla es quemar dinero.</li>
+<li><strong>Iniciativa</strong> — ¿Alguien propone algo alguna vez?</li>
+<li><strong>Espíritu de cuerpo</strong> — ¿Hay equipo o hay individuos que coinciden en un edificio?</li>
+</ol>
+<blockquote>
+<p><strong>Nota del veterano:</strong> El principio 8 (centralización) es la enfermedad número uno de la PYME. El dueño-fundador es cuello de botella y no lo sabe. Y ojo: cuando lo descubra, va a sentir que le estás quitando el control de lo que él construyó. Tu trabajo no es quitarle control. Es darle <strong>visibilidad</strong> para que suelte control voluntariamente. Es muy distinto.</p>
+</blockquote>
+<h2 class="sec"><span class="sec-num">1.3</span><span>Las cuatro fases: P-O-D-C</span></h2>
+<p>El proceso administrativo es un ciclo, no una línea. Se repite eternamente y en todos los niveles.</p>
+<div class="diagrama"><pre><code>        ┌──────────────────────────────────────┐
+        │                                      │
+        ▼                                      │
+  ┌───────────┐     ┌─────────────┐            │
+  │ PLANEACIÓN│ ──▶ │ORGANIZACIÓN │            │
+  │  ¿Qué?    │     │   ¿Cómo?    │            │
+  │  ¿Por qué?│     │  ¿Con qué?  │            │
+  └───────────┘     └──────┬──────┘            │
+                           │                   │
+        ┌──────────┐       ▼                   │
+        │ CONTROL  │ ◀── ┌───────────┐         │
+        │ ¿Cómo va?│     │ DIRECCIÓN │         │
+        │¿Corregir?│     │  ¿Quién?  │         │
+        └────┬─────┘     │  ¿Ahora?  │         │
+             │           └───────────┘         │
+             └───────── retroalimenta ─────────┘
+</code></pre></div>
+<p><strong>Fase mecánica</strong> (el qué y el cómo, en el papel): Planeación + Organización.
+<strong>Fase dinámica</strong> (la ejecución, en la realidad): Dirección + Control.</p>
+<h3>Las cuatro preguntas</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Pregunta</th>
+<th>Producto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Planeación</td>
+<td>¿Qué queremos lograr y por qué?</td>
+<td>Objetivos, estrategias, presupuestos</td>
+</tr>
+<tr>
+<td>Organización</td>
+<td>¿Cómo nos estructuramos y quién hace qué?</td>
+<td>Organigrama, procesos, manuales</td>
+</tr>
+<tr>
+<td>Dirección</td>
+<td>¿Cómo hacemos que la gente lo ejecute bien?</td>
+<td>Liderazgo, comunicación, motivación</td>
+</tr>
+<tr>
+<td>Control</td>
+<td>¿Vamos bien? ¿Qué corregimos?</td>
+<td>Indicadores, informes, acciones correctivas</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec"><span class="sec-num">1.4</span><span>Características del proceso administrativo</span></h2>
+<ul>
+<li><strong>Universalidad:</strong> aplica en una panadería, un hospital y un ministerio.</li>
+<li><strong>Especificidad:</strong> administrar no es lo mismo que ser experto en el negocio. Un gran panadero puede ser pésimo administrador.</li>
+<li><strong>Unidad temporal:</strong> las fases no ocurren una después de otra. Ocurren simultáneamente. Hoy planeas el próximo año mientras controlas el mes pasado.</li>
+<li><strong>Unidad jerárquica:</strong> el gerente general administra, el supervisor de bodega también.</li>
+<li><strong>Valor instrumental:</strong> es un medio, no un fin. Nadie compra tu FODA. Compran resultados.</li>
+</ul>
+<blockquote>
+<p><strong>Nota del veterano:</strong> La "unidad temporal" es lo que más le cuesta al estudiante. En el examen, P-O-D-C es una secuencia. En la empresa, el lunes a las 9 estás controlando el cierre de mes, a las 11 dirigiendo un conflicto entre dos áreas, y a las 3 replaneando el presupuesto porque subió el dólar. <strong>La secuencia es un modelo mental, no un cronograma.</strong></p>
+</blockquote>
+<h2 class="sec"><span class="sec-num">1.5</span><span>Niveles de la administración</span></h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Quién</th>
+<th>Horizonte</th>
+<th>Tipo de decisión</th>
+<th>Tu rol como practicante</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Estratégico</strong></td>
+<td>Dueño / Gerencia General</td>
+<td>1–5 años</td>
+<td>No estructurada, alta incertidumbre</td>
+<td>Aportas datos, no decides</td>
+</tr>
+<tr>
+<td><strong>Táctico</strong></td>
+<td>Jefes de área</td>
+<td>3–12 meses</td>
+<td>Semiestructurada</td>
+<td>Aquí es donde vas a vivir</td>
+</tr>
+<tr>
+<td><strong>Operativo</strong></td>
+<td>Supervisores / operarios</td>
+<td>Día a día</td>
+<td>Estructurada, repetitiva</td>
+<td>Aquí es donde aprendes la verdad</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Consejo:</strong> Pasa más tiempo del que crees necesario en el nivel operativo. La verdad de la empresa no está en la oficina del gerente. Está en la bodega, en el mostrador, en la línea de producción. Los japoneses le llaman <strong>genchi genbutsu</strong>: ve y mira por ti mismo.</p>
+<h2 class="sec"><span class="sec-num">1.6</span><span>Evaluación del Módulo 1</span></h2>
+<p><strong>Conceptual (responde por escrito, sin buscar):</strong>
+1. Explica con un ejemplo de tu empresa por qué la administración tiene "unidad temporal".
+2. ¿Cuál de los 14 principios de Fayol se viola más en la empresa donde estás? Da evidencia observada, no impresión.
+3. Deming decía que el 94% de los problemas son del sistema. Si eso es cierto, ¿qué implicación tiene para las evaluaciones de desempeño individuales?</p>
+<p><strong>Aplicada:</strong>
+Elabora una tabla de dos columnas. En la izquierda, los 14 principios de Fayol. En la derecha, una evidencia concreta y verificable de cómo se cumple o se incumple en tu empresa. Sin adjetivos. Solo hechos.</p>
+<p><strong>Rúbrica de autoevaluación:</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Descriptor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Insuficiente</td>
+<td>Repite definiciones de memoria</td>
+</tr>
+<tr>
+<td>Básico</td>
+<td>Relaciona teoría con ejemplos genéricos</td>
+</tr>
+<tr>
+<td>Competente</td>
+<td>Relaciona teoría con evidencia observada en su empresa</td>
+</tr>
+<tr>
+<td>Destacado</td>
+<td>Detecta una contradicción entre dos principios y explica el trade-off</td>
+</tr>
+</tbody>
+</table></div>
+      </div>
+      <div class="pie">
+        <button class="leido" type="button" data-id="m1">
+          <span class="casilla" aria-hidden="true"></span><span class="leido-txt">Marcar como estudiado</span>
+        </button>
+        <a class="arriba" href="#regla">Volver al índice ↑</a>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="bloque bloque--modulo" id="m2">
+  <details class="modulo" data-id="m2">
+    <summary class="placa">
+      <span class="placa-num">02</span>
+      <span class="placa-txt">
+        <span class="placa-fase">Diagnóstico</span>
+        <span class="placa-titulo">Diagnóstico empresarial</span>
+      </span>
+      <span class="placa-meta">
+        <span class="min">15 min</span>
+        <span class="signo" aria-hidden="true"></span>
+      </span>
+    </summary>
+    <div class="cuerpo">
+      <div class="cinta" aria-hidden="true"></div>
+      <div class="prosa">
+        <blockquote>
+<p><em>"El diagnóstico malo mata más empresas que la enfermedad."</em></p>
+</blockquote>
+<h2 class="sec"><span class="sec-num">2.1</span><span>Por qué el diagnóstico es la fase más importante</span></h2>
+<p>Porque <strong>todo lo que hagas después se construye encima</strong>. Si diagnosticas mal, vas a resolver con brillantez el problema equivocado. Y en una PYME, donde los recursos son escasísimos, un proyecto mal enfocado no solo pierde plata: <strong>quema la credibilidad del cambio</strong>. La próxima vez que alguien proponga mejorar algo, el dueño va a recordar que "la última vez que hicimos eso no pasó nada".</p>
+<h2 class="sec"><span class="sec-num">2.2</span><span>Principios del buen diagnóstico</span></h2>
+<ol>
+<li><strong>Hechos antes que opiniones.</strong> "El proceso es lento" no es un hallazgo. "El pedido tarda 6,4 días promedio desde la orden hasta el despacho, con desviación estándar de 3,1 días" sí lo es.</li>
+<li><strong>Triangula.</strong> Toda información se contrasta con al menos tres fuentes: lo que dicen, lo que hacen, y lo que dicen los datos.</li>
+<li><strong>No confundas síntoma con causa.</strong> La rotación alta es un síntoma. La causa puede ser el sueldo, el jefe, el horario o la ausencia de futuro.</li>
+<li><strong>Mide antes de mejorar.</strong> Si no tienes línea base, jamás vas a poder demostrar que mejoraste.</li>
+<li><strong>Diagnostica el sistema, no a las personas.</strong> En cuanto tu informe tenga nombres propios, dejó de ser diagnóstico y se volvió política.</li>
+</ol>
+<h2 class="sec"><span class="sec-num">2.3</span><span>Las tres capas del diagnóstico</span></h2>
+<div class="diagrama"><pre><code>   CAPA 3: ENTORNO      →  ¿En qué mundo compite? (PESTEL, 5 Fuerzas)
+      ▼
+   CAPA 2: ESTRATEGIA   →  ¿Qué promete y a quién? (Canvas, Cadena de Valor)
+      ▼
+   CAPA 1: OPERACIÓN    →  ¿Cumple lo que promete? (Procesos, finanzas, gente)
+</code></pre></div>
+<p>La mayoría de los practicantes se quedan en la capa 1 porque es la visible. El error opuesto —y muy común en quienes leyeron muchos libros— es quedarse en la capa 3 haciendo análisis de la industria que a nadie le sirve. <strong>Necesitas las tres, y el orden de exploración es de abajo hacia arriba, pero el de exposición es de arriba hacia abajo.</strong></p>
+<hr />
+<h2 class="sec"><span class="sec-num">2.4</span><span>Herramientas de diagnóstico del entorno</span></h2>
+<h3>PESTEL</h3>
+<p>Analiza seis fuerzas externas. Para cada una, la pregunta no es "¿qué pasa?" sino <strong>"¿cómo me afecta y qué haría al respecto?"</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Preguntas</th>
+<th>Ejemplo PYME</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P</strong>olítico</td>
+<td>¿Regulación, subsidios, licencias, estabilidad?</td>
+<td>Cambio en normativa sanitaria para alimentos</td>
+</tr>
+<tr>
+<td><strong>E</strong>conómico</td>
+<td>¿Inflación, tipo de cambio, tasas, poder adquisitivo?</td>
+<td>Insumo importado, dólar volátil</td>
+</tr>
+<tr>
+<td><strong>S</strong>ociocultural</td>
+<td>¿Hábitos, demografía, valores?</td>
+<td>Consumidor migrando a lo saludable</td>
+</tr>
+<tr>
+<td><strong>T</strong>ecnológico</td>
+<td>¿Automatización, canales digitales, obsolescencia?</td>
+<td>Competidor vendiendo por app</td>
+</tr>
+<tr>
+<td><strong>E</strong>cológico</td>
+<td>¿Presión ambiental, residuos, energía?</td>
+<td>Clientes exigen envase reciclable</td>
+</tr>
+<tr>
+<td><strong>L</strong>egal</td>
+<td>¿Laboral, tributario, protección de datos?</td>
+<td>Nueva ley de datos personales</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Trampa común:</strong> Listar noticias. Un PESTEL sin la columna "implicación para nosotros" es un recorte de periódico.</p>
+<h3>Las 5 Fuerzas de Porter</h3>
+<p>Sirve para responder: <strong>¿Por qué esta industria es rentable o no lo es?</strong></p>
+<ol>
+<li><strong>Rivalidad entre competidores</strong> — ¿Muchos, parecidos, con capacidad ociosa? → guerra de precios.</li>
+<li><strong>Amenaza de nuevos entrantes</strong> — ¿Qué tan fácil es que aparezca otro? ¿Hay barreras (capital, marca, licencia, escala)?</li>
+<li><strong>Poder de negociación de los proveedores</strong> — ¿Pocos proveedores? ¿Insumo crítico? ¿Costo de cambiar?</li>
+<li><strong>Poder de negociación de los clientes</strong> — ¿Pocos clientes concentran las ventas? ¿Pueden cambiarse fácil?</li>
+<li><strong>Amenaza de sustitutos</strong> — ¿Otra cosa distinta resuelve la misma necesidad?</li>
+</ol>
+<blockquote>
+<p><strong>Nota del veterano:</strong> En la PYME latinoamericana, la fuerza que casi siempre está subestimada es la <strong>concentración de clientes</strong>. Si un cliente representa más del 25% de tus ventas, ese cliente no es tu cliente: es tu socio no declarado, y algún día te va a apretar. Levanta ese dato el primer mes. Es una de las cifras que más impresiona a un dueño cuando se la muestras.</p>
+</blockquote>
+<hr />
+<h2 class="sec"><span class="sec-num">2.5</span><span>Herramientas de diagnóstico estratégico</span></h2>
+<h3>Modelo Canvas (Osterwalder) — el mapa del negocio en una hoja</h3>
+<p>Nueve bloques. Los pides en una reunión con el dueño y los llenas <strong>con él</strong>, no para él.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Bloque</th>
+<th>Pregunta clave</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Segmentos de clientes</td>
+<td>¿Para quién creamos valor?</td>
+</tr>
+<tr>
+<td>Propuesta de valor</td>
+<td>¿Qué problema le resolvemos y por qué nos elige a nosotros?</td>
+</tr>
+<tr>
+<td>Canales</td>
+<td>¿Cómo lo alcanzamos y le entregamos?</td>
+</tr>
+<tr>
+<td>Relación con clientes</td>
+<td>¿Cómo lo captamos, retenemos y hacemos crecer?</td>
+</tr>
+<tr>
+<td>Fuentes de ingreso</td>
+<td>¿Por qué paga realmente?</td>
+</tr>
+<tr>
+<td>Recursos clave</td>
+<td>¿Qué activos son indispensables?</td>
+</tr>
+<tr>
+<td>Actividades clave</td>
+<td>¿Qué debemos hacer excelentemente bien?</td>
+</tr>
+<tr>
+<td>Socios clave</td>
+<td>¿De quién dependemos?</td>
+</tr>
+<tr>
+<td>Estructura de costos</td>
+<td>¿Dónde se nos va la plata?</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El test brutal:</strong> Pídele a tres personas de la empresa (el dueño, un vendedor, un operario) que respondan "¿cuál es nuestra propuesta de valor?". Si dan tres respuestas distintas, ya encontraste tu primer hallazgo estratégico grave.</p>
+<h3>Cadena de Valor (Porter)</h3>
+<p>Divide la empresa en actividades y pregunta, en cada una: <strong>¿esta actividad agrega valor por el que el cliente pagaría?</strong></p>
+<div class="diagrama"><pre><code>  ACTIVIDADES DE APOYO
+  ┌─────────────────────────────────────────────────┐
+  │ Infraestructura (dirección, finanzas, legal)    │
+  │ Gestión de RRHH                                 │
+  │ Desarrollo tecnológico                          │  } Margen
+  │ Abastecimiento (compras)                        │
+  ├──────┬──────────┬──────────┬─────────┬──────────┤
+  │Logís-│Operacio- │Logística │Marketing│ Servicio │
+  │tica  │nes       │externa   │y ventas │posventa  │
+  │interna│         │          │         │          │
+  └──────┴──────────┴──────────┴─────────┴──────────┘
+       ACTIVIDADES PRIMARIAS
+</code></pre></div>
+<p><strong>Cómo usarla de verdad:</strong> en cada casilla anota (a) costo aproximado, (b) tiempo, (c) si el cliente lo notaría si desapareciera. La casilla con alto costo y bajo impacto en el cliente es tu primer candidato a rediseño.</p>
+<h3>FODA — pero bien hecho</h3>
+<p>El FODA es la herramienta más usada y peor usada del mundo. Un listado de cuatro columnas no sirve para nada. Lo que sirve es el <strong>FODA cruzado (matriz MAFE / TOWS)</strong>, que convierte el análisis en estrategias.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Fortalezas (F)</strong></th>
+<th><strong>Debilidades (D)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Oportunidades (O)</strong></td>
+<td><strong>Estrategias FO (ofensivas)</strong><br>Usa tus fortalezas para capturar oportunidades</td>
+<td><strong>Estrategias DO (de reorientación)</strong><br>Supera debilidades aprovechando oportunidades</td>
+</tr>
+<tr>
+<td><strong>Amenazas (A)</strong></td>
+<td><strong>Estrategias FA (defensivas)</strong><br>Usa fortalezas para neutralizar amenazas</td>
+<td><strong>Estrategias DA (de supervivencia)</strong><br>Reduce debilidades y evita amenazas</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Reglas para que tu FODA no sea basura:</strong>
+- Máximo 5 elementos por cuadrante. Si tienes 20 debilidades, no priorizaste.
+- Cada elemento debe ser <strong>verificable</strong>. "Mal clima laboral" no. "Rotación de 42% anual vs. 12% del sector" sí.
+- Fortalezas y debilidades son <strong>internas y controlables</strong>. Oportunidades y amenazas son <strong>externas y no controlables</strong>. Si escribes "falta de capital" como amenaza, está mal: es debilidad.
+- Del cruce deben salir <strong>estrategias concretas con verbo</strong>, no ideas.</p>
+<hr />
+<h2 class="sec"><span class="sec-num">2.6</span><span>Diagnóstico financiero</span></h2>
+<p>Este es el que separa al administrador del opinador. Aunque la empresa sea pequeña y lleve la contabilidad en una carpeta, <strong>exige los tres estados</strong>: Balance, Estado de Resultados y Flujo de Efectivo. Con dos años, mínimo, para ver tendencia.</p>
+<h3>Las razones que sí importan (y cómo leerlas)</h3>
+<p><strong>Liquidez — ¿puedo pagar mañana?</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Razón</th>
+<th>Fórmula</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Razón corriente</td>
+<td>Activo Corriente / Pasivo Corriente</td>
+<td>&gt;1,5 cómodo; &lt;1 alerta roja</td>
+</tr>
+<tr>
+<td>Prueba ácida</td>
+<td>(Act. Corriente − Inventario) / Pas. Corriente</td>
+<td>&gt;1 ideal. Si la corriente está bien y la ácida mal → estás lleno de inventario muerto</td>
+</tr>
+<tr>
+<td>Capital de trabajo</td>
+<td>Activo Corriente − Pasivo Corriente</td>
+<td>Negativo = te financian los proveedores (peligroso o brillante, depende)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Endeudamiento — ¿de quién es la empresa?</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Razón</th>
+<th>Fórmula</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Endeudamiento total</td>
+<td>Pasivo Total / Activo Total</td>
+<td>&gt;0,6 la PYME empieza a sudar</td>
+</tr>
+<tr>
+<td>Apalancamiento</td>
+<td>Pasivo Total / Patrimonio</td>
+<td>&gt;1,5 riesgo alto sin flujo estable</td>
+</tr>
+<tr>
+<td>Cobertura de intereses</td>
+<td>EBIT / Gastos financieros</td>
+<td>&lt;2 alerta: la utilidad se la come el banco</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rentabilidad — ¿vale la pena el esfuerzo?</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Razón</th>
+<th>Fórmula</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Margen bruto</td>
+<td>(Ventas − Costo de ventas) / Ventas</td>
+<td>Mide el negocio en sí</td>
+</tr>
+<tr>
+<td>Margen operacional</td>
+<td>EBIT / Ventas</td>
+<td>Mide la gestión</td>
+</tr>
+<tr>
+<td>Margen neto</td>
+<td>Utilidad neta / Ventas</td>
+<td>Mide todo, incluidos impuestos y deuda</td>
+</tr>
+<tr>
+<td>ROA</td>
+<td>Utilidad neta / Activo total</td>
+<td>¿Los activos producen?</td>
+</tr>
+<tr>
+<td>ROE</td>
+<td>Utilidad neta / Patrimonio</td>
+<td>¿Le conviene al dueño vs. dejar la plata en el banco?</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Actividad — ¿qué tan rápido gira la plata?</strong> <em>(las más ignoradas y las más letales)</em></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Razón</th>
+<th>Fórmula</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rotación de inventario</td>
+<td>Costo de ventas / Inventario promedio</td>
+<td>Bajo = plata dormida en bodega</td>
+</tr>
+<tr>
+<td>Días de inventario (DIO)</td>
+<td>365 / Rotación de inventario</td>
+<td></td>
+</tr>
+<tr>
+<td>Días de cobro (DSO)</td>
+<td>(Cuentas por cobrar / Ventas) × 365</td>
+<td>¿Le estás prestando gratis a tus clientes?</td>
+</tr>
+<tr>
+<td>Días de pago (DPO)</td>
+<td>(Cuentas por pagar / Compras) × 365</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3>El Ciclo de Conversión de Efectivo (CCE) — la cifra reina</h3>
+<p>$$\text{CCE} = \text{DIO} + \text{DSO} - \text{DPO}$$</p>
+<p><strong>Qué significa:</strong> cuántos días pasan entre que pagas un insumo y cobras el producto que hiciste con él. Son los días que tienes que financiar con tu propio bolsillo o con el banco.</p>
+<p><strong>Ejemplo real de PYME:</strong>
+- DIO = 75 días (bodega llena)
+- DSO = 62 días (clientes pagan a 60, pero se atrasan)
+- DPO = 30 días (proveedor no da más plazo)
+- <strong>CCE = 75 + 62 − 30 = 107 días</strong></p>
+<p>Esa empresa financia 107 días de operación. Si vende $1.200.000 al año, tiene aproximadamente $351.000 atrapados en el ciclo. Reducir el CCE a 60 días <strong>libera unos $138.000 en caja sin vender un peso más y sin pedir un crédito.</strong></p>
+<blockquote>
+<p><strong>Nota del veterano:</strong> Este cálculo es, de lejos, la cosa más impresionante que un practicante puede poner sobre la mesa de un dueño de PYME. Porque el dueño siente que "no tiene plata" pero no sabe dónde está. Tú se la vas a mostrar: está en la bodega y en la cuenta por cobrar. Ese día dejas de ser el practicante y pasas a ser "el muchacho que hay que escuchar".</p>
+</blockquote>
+<h3>Punto de equilibrio</h3>
+<p>$$PE_{\text{unidades}} = \frac{\text{Costos Fijos}}{\text{Precio unitario} - \text{Costo variable unitario}}$$</p>
+<p>$$PE_{\$} = \frac{\text{Costos Fijos}}{\text{Margen de contribución \%}}$$</p>
+<p>Y su hermano, el <strong>margen de seguridad</strong>: <code>(Ventas reales − PE) / Ventas reales</code>. Te dice cuánto puedes caer antes de perder plata. Si es menor a 20%, la empresa vive en la cornisa.</p>
+<blockquote>
+<p><strong>Advertencia técnica:</strong> Casi ninguna PYME tiene bien separados los costos fijos de los variables. Vas a tener que hacerlo tú, cuenta por cuenta. Es tedioso y es exactamente donde está el valor. Ojo con los costos <strong>semivariables</strong> (energía, comisiones con base fija): sepáralos con el método de punto alto–punto bajo o regresión simple.</p>
+</blockquote>
+<hr />
+<h2 class="sec"><span class="sec-num">2.7</span><span>Diagnóstico de procesos y operaciones</span></h2>
+<h3>Ve al gemba</h3>
+<p><strong>Gemba</strong> = el lugar real donde ocurre el trabajo. La caminata gemba tiene reglas:</p>
+<ul>
+<li>Vas a <strong>ver</strong>, no a inspeccionar.</li>
+<li>No traes libreta de castigos. Traes cronómetro y preguntas.</li>
+<li>Preguntas al que hace el trabajo, no al que lo supervisa.</li>
+<li>Pregunta favorita: <em>"¿Qué es lo más frustrante de tu día?"</em> Te va a dar más información que tres reuniones gerenciales.</li>
+</ul>
+<h3>Mapeo de procesos: SIPOC</h3>
+<p>Antes de dibujar un flujograma, define las fronteras con un SIPOC:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th><strong>S</strong>upplier</th>
+<th><strong>I</strong>nput</th>
+<th><strong>P</strong>rocess</th>
+<th><strong>O</strong>utput</th>
+<th><strong>C</strong>ustomer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>¿Quién provee?</td>
+<td>¿Qué entra?</td>
+<td>4–7 pasos macro</td>
+<td>¿Qué sale?</td>
+<td>¿Quién recibe?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sin SIPOC, los equipos discuten dos horas sobre dónde empieza el proceso.</p>
+<h3>Los 8 desperdicios (muda) — tu lista de caza</h3>
+<p>Nemotecnia: <strong>TIM WOODS</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Desperdicio</th>
+<th>Cómo se ve en una PYME</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>T</strong></td>
+<td>Transporte</td>
+<td>Mover material entre bodegas mal ubicadas</td>
+</tr>
+<tr>
+<td><strong>I</strong></td>
+<td>Inventario</td>
+<td>Materia prima comprada "porque estaba barata"</td>
+</tr>
+<tr>
+<td><strong>M</strong></td>
+<td>Movimiento</td>
+<td>El operario que camina 800 m/día buscando herramientas</td>
+</tr>
+<tr>
+<td><strong>W</strong></td>
+<td>Espera (<em>waiting</em>)</td>
+<td>Todos esperan la firma del dueño</td>
+</tr>
+<tr>
+<td><strong>O</strong></td>
+<td>Sobreproducción</td>
+<td>Producir para stock "por si acaso"</td>
+</tr>
+<tr>
+<td><strong>O</strong></td>
+<td>Sobreprocesamiento</td>
+<td>Triple revisión, formato que nadie lee</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>Defectos</td>
+<td>Reprocesos, devoluciones, notas de crédito</td>
+</tr>
+<tr>
+<td><strong>S</strong></td>
+<td>Talento desaprovechado (<em>skills</em>)</td>
+<td>El operario que sabe cómo arreglarlo y nadie le pregunta</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ejercicio de una semana:</strong> sigue un pedido de principio a fin. Cronometra. Vas a descubrir que del tiempo total de ciclo, entre el 1% y el 5% es tiempo de valor agregado. El resto es espera. Esa cifra, presentada bien, cambia conversaciones.</p>
+<h3>Análisis de causa raíz</h3>
+<p>Cuando encuentres un problema, <strong>no propongas solución hasta llegar a la causa.</strong></p>
+<p><strong>Los 5 Porqués:</strong></p>
+<blockquote>
+<p>Se atrasó el despacho → ¿Por qué? El producto no estaba listo → ¿Por qué? Faltaba un insumo → ¿Por qué? No se pidió a tiempo → ¿Por qué? Nadie revisa el stock mínimo → ¿Por qué? <strong>No existe un punto de reorden definido.</strong></p>
+</blockquote>
+<p>Fíjate: la causa raíz es un <strong>defecto de sistema</strong>, no una persona olvidadiza. Si te detienes en el tercer porqué, terminas culpando a alguien.</p>
+<p><strong>Diagrama de Ishikawa (espina de pescado):</strong> organiza causas en 6M — Mano de obra, Método, Máquina, Material, Medición, Medio ambiente.</p>
+<p><strong>Pareto (80/20):</strong> el 80% de los efectos viene del 20% de las causas. Cuenta las no conformidades de tres meses, clasifícalas, gráficalas de mayor a menor. Ataca las dos primeras barras. Ignora el resto <strong>por ahora</strong>.</p>
+<hr />
+<h2 class="sec"><span class="sec-num">2.8</span><span>Diagnóstico de talento humano</span></h2>
+<p>Cifras que debes levantar sí o sí:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Indicador</th>
+<th>Fórmula</th>
+<th>Referencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rotación anual</td>
+<td>(N.º de salidas / dotación promedio) × 100</td>
+<td>&gt;20% en no-retail: hay un problema</td>
+</tr>
+<tr>
+<td>Ausentismo</td>
+<td>(Horas perdidas / horas programadas) × 100</td>
+<td>&gt;4% investiga</td>
+</tr>
+<tr>
+<td>Antigüedad promedio</td>
+<td>Suma de años / dotación</td>
+<td>Muy baja: no retienes. Muy alta y sin renovación: no oxigenas</td>
+</tr>
+<tr>
+<td>Costo de rotación</td>
+<td>≈ 0,5 a 2 sueldos anuales por reemplazo</td>
+<td>Convierte la rotación a pesos. Ahí duele</td>
+</tr>
+<tr>
+<td>Ratio de tramo de control</td>
+<td>Colaboradores / supervisor</td>
+<td>&gt;10 en trabajo complejo: nadie supervisa nada</td>
+</tr>
+</tbody>
+</table></div>
+<p>Y la pregunta cualitativa más eficiente que conozco (<strong>eNPS</strong>): <em>"En una escala de 0 a 10, ¿qué tan probable es que recomiendes este lugar como sitio para trabajar a un amigo?"</em> — Promotores (9-10) menos Detractores (0-6). Anónimo. Sin excepciones.</p>
+<hr />
+<h2 class="sec"><span class="sec-num">2.9</span><span>Matriz de madurez organizacional</span></h2>
+<p>Antes de proponer nada, ubica a la empresa en su nivel real. <strong>No puedes saltarte niveles.</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Nombre</th>
+<th>Cómo se reconoce</th>
+<th>Qué necesita</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>Caótico / heroico</td>
+<td>Todo depende de personas. Nada está escrito. Apagan incendios</td>
+<td>Estabilizar, documentar lo mínimo</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>Repetible</td>
+<td>Hay prácticas informales que funcionan, no documentadas</td>
+<td>Estandarizar</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>Definido</td>
+<td>Procesos escritos, roles claros, se cumplen</td>
+<td>Medir</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>Gestionado</td>
+<td>Se mide, hay KPIs, se toman decisiones con datos</td>
+<td>Optimizar</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>Optimizado / clase mundial</td>
+<td>Mejora continua sistemática, la mejora es cultura</td>
+<td>Innovar</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Nota del veterano y error clásico:</strong> Vas a llegar a una empresa nivel 1 y vas a querer implementar un Balanced Scorecard con 30 KPIs. <strong>No.</strong> No se puede controlar lo que no está estandarizado. No se puede estandarizar lo que no está estable. La secuencia es sagrada: <strong>estabilizar → estandarizar → medir → mejorar.</strong> Saltarse el orden es la razón número uno por la que fracasan los proyectos de mejora en PYMES.</p>
+</blockquote>
+<hr />
+<h2 class="sec"><span class="sec-num">2.10</span><span>El informe de diagnóstico: cómo no hacerte enemigos</span></h2>
+<p>Tienes 60 días de datos y 40 hallazgos. Vas a presentar <strong>cinco</strong>.</p>
+<h3>Estructura del informe (máximo 12 páginas + anexos)</h3>
+<ol>
+<li><strong>Resumen ejecutivo</strong> (1 página). Si el dueño solo lee esto, debe bastarle.</li>
+<li><strong>Alcance y método.</strong> Qué miraste, cómo, en qué período, con qué limitaciones.</li>
+<li><strong>Situación actual con datos.</strong> Gráficos, no adjetivos.</li>
+<li><strong>Hallazgos priorizados.</strong> Máximo 5. Cada uno con: evidencia, impacto cuantificado (en $ o en tiempo), causa raíz.</li>
+<li><strong>Recomendaciones</strong> con esfuerzo/impacto y responsable sugerido.</li>
+<li><strong>Hoja de ruta propuesta.</strong></li>
+<li><strong>Anexos:</strong> todo lo demás.</li>
+</ol>
+<h3>Matriz de priorización esfuerzo–impacto</h3>
+<div class="diagrama"><pre><code>   Alto  │  MEJORAS          │  PROYECTOS
+ IMPACTO │  (hazlo ya)       │  (planifica)
+         │                   │
+         ├───────────────────┼──────────────────
+   Bajo  │  RELLENO          │  DESPERDICIO
+         │  (si sobra tiempo)│  (no lo hagas)
+         └───────────────────┴──────────────────
+             Bajo               Alto
+                    ESFUERZO
+</code></pre></div>
+<h3>Las reglas de oro de la presentación</h3>
+<ul>
+<li><strong>Nunca culpes a una persona.</strong> Habla de procesos, de sistemas, de ausencia de definiciones.</li>
+<li><strong>Empieza por lo que está bien.</strong> No es adulación: es precisión. Si la empresa lleva 15 años operando, algo hace bien. Encuéntralo y nómbralo primero. Además, esas fortalezas son la palanca del cambio.</li>
+<li><strong>Cuantifica todo.</strong> "Hay desorden en bodega" → "Se estiman $18.000 en inventario obsoleto, equivalentes a 1,5 meses de nómina".</li>
+<li><strong>Trae una solución por cada problema.</strong> El que solo trae problemas es un costo.</li>
+<li><strong>Deja que el dueño llegue solo a la conclusión.</strong> Muéstrale los datos en el orden correcto y él va a decir la frase que tú querías decir. Cuando la idea es de él, se ejecuta.</li>
+<li><strong>Presencial, en papel, sin sorpresas.</strong> Al dueño se le adelantan los hallazgos duros en privado, antes de la reunión con el equipo. Jamás lo humilles frente a su gente.</li>
+</ul>
+<h2 class="sec"><span class="sec-num">2.11</span><span>Evaluación del Módulo 2</span></h2>
+<p><strong>Entregable:</strong> Informe de diagnóstico completo de tu empresa, según la estructura de 2.10.</p>
+<p><strong>Rúbrica:</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Insuficiente</th>
+<th>Competente</th>
+<th>Destacado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evidencia</td>
+<td>Opiniones y percepciones</td>
+<td>Datos primarios levantados</td>
+<td>Datos triangulados con tres fuentes</td>
+</tr>
+<tr>
+<td>Causa raíz</td>
+<td>Nombra síntomas</td>
+<td>Aplica 5 porqués</td>
+<td>Llega a causas sistémicas y las conecta entre sí</td>
+</tr>
+<tr>
+<td>Cuantificación</td>
+<td>Sin cifras</td>
+<td>Cifras de impacto</td>
+<td>Impacto en $ y en flujo de caja</td>
+</tr>
+<tr>
+<td>Priorización</td>
+<td>Lista de 20 cosas</td>
+<td>Top 5 justificado</td>
+<td>Top 5 con matriz esfuerzo–impacto y secuencia lógica</td>
+</tr>
+<tr>
+<td>Comunicación</td>
+<td>Técnica e ilegible</td>
+<td>Clara</td>
+<td>El dueño entiende y actúa</td>
+</tr>
+</tbody>
+</table></div>
+      </div>
+      <div class="pie">
+        <button class="leido" type="button" data-id="m2">
+          <span class="casilla" aria-hidden="true"></span><span class="leido-txt">Marcar como estudiado</span>
+        </button>
+        <a class="arriba" href="#regla">Volver al índice ↑</a>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="bloque bloque--modulo" id="m3">
+  <details class="modulo" data-id="m3">
+    <summary class="placa">
+      <span class="placa-num">03</span>
+      <span class="placa-txt">
+        <span class="placa-fase">Planeación</span>
+        <span class="placa-titulo">Planeación</span>
+      </span>
+      <span class="placa-meta">
+        <span class="min">7 min</span>
+        <span class="signo" aria-hidden="true"></span>
+      </span>
+    </summary>
+    <div class="cuerpo">
+      <div class="cinta" aria-hidden="true"></div>
+      <div class="prosa">
+        <blockquote>
+<p><em>"Un plan no sirve para predecir el futuro. Sirve para que la organización piense junta."</em>
+— Y por eso el valor del plan está más en el proceso de hacerlo que en el documento.</p>
+</blockquote>
+<h2 class="sec"><span class="sec-num">3.1</span><span>Jerarquía de la planeación</span></h2>
+<div class="diagrama"><pre><code>   FILOSOFÍA        Misión · Visión · Valores          [Permanente]
+        ▼
+   ESTRATEGIA       ¿Dónde competimos y cómo ganamos?  [3–5 años]
+        ▼
+   TÁCTICA          Objetivos por área                 [1 año]
+        ▼
+   OPERACIÓN        Programas, procedimientos, presupuestos  [Día a día]
+</code></pre></div>
+<p>Cada nivel debe <strong>derivarse</strong> del anterior. Si el objetivo de ventas no se conecta con la estrategia, es un número inventado.</p>
+<h2 class="sec"><span class="sec-num">3.2</span><span>Filosofía corporativa (sin cursilería)</span></h2>
+<p><strong>Misión</strong> — ¿A qué nos dedicamos, para quién, y qué nos hace distintos? Presente.
+<strong>Visión</strong> — ¿En qué queremos convertirnos, en qué plazo, medible? Futuro.
+<strong>Valores</strong> — Las conductas no negociables.</p>
+<h3>El test de honestidad</h3>
+<ul>
+<li><strong>Misión:</strong> ¿Podría un competidor firmar esta misma misión? Si sí, no dice nada. "Brindar productos de calidad con excelente servicio superando las expectativas del cliente" no es una misión: es un cliché.</li>
+<li><strong>Visión:</strong> ¿Tiene fecha y magnitud? "Ser líderes del mercado" no. "Ser el proveedor preferido de las 50 principales constructoras de la región para 2029, con presencia en tres países" sí.</li>
+<li><strong>Valores:</strong> ¿Has despedido a alguien por violarlos? Si no, no son valores. Son decoración.</li>
+</ul>
+<blockquote>
+<p><strong>Nota del veterano:</strong> Si el dueño ya tiene misión y visión colgadas en un cuadro de la recepción y <strong>nadie las sabe de memoria</strong>, no las cambies todavía. Trabaja primero en resultados. Volver sobre la filosofía cuando ya te ganaste el respeto convierte el ejercicio en algo serio. Hacerlo el primer mes te convierte en "el chico de los cuadritos".</p>
+</blockquote>
+<h2 class="sec"><span class="sec-num">3.3</span><span>Objetivos: SMART y OKR</span></h2>
+<h3>SMART</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Letra</th>
+<th>Significa</th>
+<th>Pregunta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S</strong></td>
+<td>Específico</td>
+<td>¿Qué exactamente?</td>
+</tr>
+<tr>
+<td><strong>M</strong></td>
+<td>Medible</td>
+<td>¿Con qué número?</td>
+</tr>
+<tr>
+<td><strong>A</strong></td>
+<td>Alcanzable</td>
+<td>¿Con los recursos que hay?</td>
+</tr>
+<tr>
+<td><strong>R</strong></td>
+<td>Relevante</td>
+<td>¿Mueve la estrategia?</td>
+</tr>
+<tr>
+<td><strong>T</strong></td>
+<td>Temporal</td>
+<td>¿Para cuándo?</td>
+</tr>
+</tbody>
+</table></div>
+<p>❌ "Mejorar la satisfacción del cliente."
+✅ "Elevar el NPS de 22 a 45 puntos al 31 de diciembre, reduciendo el tiempo de respuesta a reclamos de 6 a 2 días hábiles."</p>
+<h3>OKR (Objectives &amp; Key Results)</h3>
+<p>Más moderno, más útil para alinear áreas. Un <strong>Objetivo</strong> cualitativo e inspirador + 3 a 5 <strong>Resultados Clave</strong> numéricos.</p>
+<blockquote>
+<p><strong>O:</strong> Convertirnos en el proveedor más confiable de nuestra zona.
+<strong>KR1:</strong> Entregas a tiempo del 78% al 96%.
+<strong>KR2:</strong> Reclamos por mes de 14 a 4.
+<strong>KR3:</strong> Ciclo de conversión de efectivo de 107 a 70 días.</p>
+</blockquote>
+<p><strong>Diferencia clave con los KPI:</strong> el KPI mide la salud de lo que ya haces (presión arterial). El OKR mide el cambio que quieres provocar (bajar 10 kilos). Los necesitas ambos.</p>
+<p><strong>Reglas de oro de los OKR:</strong>
+- Máximo 3 objetivos por trimestre. Más es no priorizar.
+- Los KR miden <strong>resultados</strong>, no actividades. "Capacitar a 20 personas" es actividad. "Reducir defectos en 30%" es resultado.
+- <strong>Nunca ates el bono al OKR.</strong> Si lo haces, la gente pondrá metas fáciles. Deming lo advirtió y tenía razón.</p>
+<h2 class="sec"><span class="sec-num">3.4</span><span>Estrategias competitivas</span></h2>
+<h3>Las tres genéricas de Porter</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Estrategia</th>
+<th>Lógica</th>
+<th>Riesgo mortal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Liderazgo en costos</strong></td>
+<td>Ser el más barato porque eres el más eficiente</td>
+<td>Guerra de precios; requiere escala</td>
+</tr>
+<tr>
+<td><strong>Diferenciación</strong></td>
+<td>Cobrar más porque ofreces algo único</td>
+<td>Que el cliente no valore la diferencia</td>
+</tr>
+<tr>
+<td><strong>Enfoque (nicho)</strong></td>
+<td>Servir excelentemente a un segmento estrecho</td>
+<td>Que el nicho sea muy pequeño o desaparezca</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Nota del veterano:</strong> El 80% de las PYMES está atrapada en el medio ("<em>stuck in the middle</em>"): ni es la más barata ni es distinta. Sobrevive por cercanía o inercia. <strong>Ese es probablemente el hallazgo estratégico más importante que vas a encontrar.</strong> Y ojo: para una PYME, el liderazgo en costos casi nunca es viable —no tienes escala—. Tu camino natural es <strong>enfoque + diferenciación</strong>.</p>
+</blockquote>
+<h3>Matriz de Ansoff — ¿por dónde crecer?</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Productos actuales</th>
+<th>Productos nuevos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mercados actuales</strong></td>
+<td><strong>Penetración de mercado</strong> (riesgo bajo)</td>
+<td><strong>Desarrollo de producto</strong></td>
+</tr>
+<tr>
+<td><strong>Mercados nuevos</strong></td>
+<td><strong>Desarrollo de mercado</strong></td>
+<td><strong>Diversificación</strong> (riesgo alto)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Regla: <strong>agota la penetración antes de diversificar.</strong> Vender más a quien ya te compra es 5 a 7 veces más barato que conseguir un cliente nuevo. La PYME que se aburre y diversifica sin haber exprimido su mercado actual suele morir de indigestión.</p>
+<h3>Estrategia de Océano Azul (Kim &amp; Mauborgne)</h3>
+<p>En vez de competir en un mercado sangriento, crea uno nuevo. Herramienta: <strong>matriz ERIC</strong>.</p>
+<ul>
+<li><strong>E</strong>liminar: ¿Qué variables que la industria da por sentadas deberían eliminarse?</li>
+<li><strong>R</strong>educir: ¿Qué debe reducirse muy por debajo del estándar?</li>
+<li><strong>I</strong>ncrementar: ¿Qué debe elevarse muy por encima del estándar?</li>
+<li><strong>C</strong>rear: ¿Qué debe crearse que la industria nunca ha ofrecido?</li>
+</ul>
+<p>Ejemplo de PYME real: una ferretería de barrio eliminó el amplio surtido de baja rotación, redujo el horario extendido, incrementó drásticamente la asesoría técnica y creó un servicio de despacho en 90 minutos a maestros de obra. Dejó de competir con la gran superficie y creó su propio océano.</p>
+<h2 class="sec"><span class="sec-num">3.5</span><span>Hoshin Kanri: cómo se despliega la estrategia hacia abajo</span></h2>
+<p>Es la práctica japonesa que evita que la estrategia se quede en la gerencia. Su idea central: <strong>catchball</strong>. Los objetivos no se imponen; se lanzan hacia abajo, el nivel inferior los devuelve con su propuesta de cómo lograrlos y qué necesita, y se negocia.</p>
+<div class="diagrama"><pre><code>  Dirección  ──── objetivo ────▶  Jefaturas
+             ◀─── propuesta ────
+             ──── acuerdo ─────▶
+                                  Jefaturas ──▶ Equipos (mismo ciclo)
+</code></pre></div>
+<p><strong>Por qué importa en la PYME:</strong> el dueño está acostumbrado a ordenar. El catchball es la herramienta más elegante para enseñarle a delegar sin que sienta que pierde control. No le digas "delega". Dile "preguntémosle a Marcos cómo lo lograría él".</p>
+<h2 class="sec"><span class="sec-num">3.6</span><span>Políticas, procedimientos, programas y presupuestos</span></h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Instrumento</th>
+<th>Qué es</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Política</strong></td>
+<td>Criterio general para decidir. Da margen</td>
+<td>"Se otorga crédito a clientes con 6 meses de historial y sin mora"</td>
+</tr>
+<tr>
+<td><strong>Procedimiento</strong></td>
+<td>Secuencia obligatoria de pasos. No da margen</td>
+<td>"Procedimiento de apertura de crédito: 7 pasos"</td>
+</tr>
+<tr>
+<td><strong>Regla</strong></td>
+<td>Prohibición o mandato absoluto</td>
+<td>"Prohibido operar la sierra sin guantes"</td>
+</tr>
+<tr>
+<td><strong>Programa</strong></td>
+<td>Conjunto de actividades con cronograma y responsable</td>
+<td>"Programa de implementación de 5S — 12 semanas"</td>
+</tr>
+<tr>
+<td><strong>Presupuesto</strong></td>
+<td>El plan expresado en dinero</td>
+<td>Presupuesto maestro anual</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Advertencia:</strong> Una PYME nivel 1 de madurez necesita <strong>políticas y reglas</strong>, no un manual de 200 procedimientos. La sobre-documentación temprana es burocracia que nadie leerá y que solo servirá para que el dueño diga que "eso de la organización no funciona".</p>
+</blockquote>
+<h3>El presupuesto maestro (estructura mínima)</h3>
+<div class="diagrama"><pre><code>  Presupuesto de Ventas  (el que manda; todo lo demás se deriva)
+        ├─▶ Presupuesto de Producción / Compras
+        │        ├─▶ Materiales
+        │        ├─▶ Mano de obra
+        │        └─▶ Costos indirectos
+        ├─▶ Presupuesto de Gastos de Administración y Ventas
+        └─▶ Presupuesto de Inversiones (CAPEX)
+                  ▼
+        Estados financieros proyectados + PRESUPUESTO DE EFECTIVO
+</code></pre></div>
+<p><strong>El presupuesto de efectivo es el más importante y el que ninguna PYME hace.</strong> Una empresa puede ser rentable y morir por falta de caja. La utilidad es una opinión; la caja es un hecho. Si logras que tu empresa haga un flujo de caja proyectado a 13 semanas, actualizado semanalmente, ya justificaste tu práctica completa.</p>
+<h2 class="sec"><span class="sec-num">3.7</span><span>Planeación de escenarios</span></h2>
+<p>No proyectes un solo futuro. Proyecta tres:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Escenario</th>
+<th>Supuesto</th>
+<th>Qué gatilla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pesimista</td>
+<td>Ventas −20%, costo insumo +15%</td>
+<td>Plan de contingencia: recortes definidos de antemano</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>Tendencia actual</td>
+<td>Presupuesto oficial</td>
+</tr>
+<tr>
+<td>Optimista</td>
+<td>Ventas +25%</td>
+<td>¿Tenemos capacidad? ¿Capital de trabajo?</td>
+</tr>
+</tbody>
+</table></div>
+<p>El escenario optimista mata más PYMES que el pesimista: crecen sin capital de trabajo y quiebran vendiendo.</p>
+<h2 class="sec"><span class="sec-num">3.8</span><span>Evaluación del Módulo 3</span></h2>
+<p><strong>Entregable:</strong> Plan estratégico simplificado a 3 años (máximo 10 páginas): filosofía revisada, análisis de posición competitiva, 3 objetivos estratégicos con OKR trimestrales, y presupuesto de efectivo proyectado a 13 semanas.</p>
+<p><strong>Preguntas de reflexión:</strong>
+1. ¿Tu empresa está "atrapada en el medio"? Demuéstralo con datos de precio y de diferenciación percibida.
+2. Aplica ERIC a tu empresa. ¿Qué eliminarías que hoy todos consideran obligatorio?
+3. Si las ventas cayeran 30% mañana, ¿cuántas semanas sobrevive la empresa? Calcúlalo. Ese número se llama <em>runway</em>, y el dueño probablemente no lo sabe.</p>
+      </div>
+      <div class="pie">
+        <button class="leido" type="button" data-id="m3">
+          <span class="casilla" aria-hidden="true"></span><span class="leido-txt">Marcar como estudiado</span>
+        </button>
+        <a class="arriba" href="#regla">Volver al índice ↑</a>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="bloque bloque--modulo" id="m4">
+  <details class="modulo" data-id="m4">
+    <summary class="placa">
+      <span class="placa-num">04</span>
+      <span class="placa-txt">
+        <span class="placa-fase">Organización</span>
+        <span class="placa-titulo">Organización</span>
+      </span>
+      <span class="placa-meta">
+        <span class="min">6 min</span>
+        <span class="signo" aria-hidden="true"></span>
+      </span>
+    </summary>
+    <div class="cuerpo">
+      <div class="cinta" aria-hidden="true"></div>
+      <div class="prosa">
+        <blockquote>
+<p><em>"La estructura sigue a la estrategia."</em> — Alfred Chandler
+Si cambias lo que quieres lograr y no cambias quién hace qué, no cambiaste nada.</p>
+</blockquote>
+<h2 class="sec"><span class="sec-num">4.1</span><span>Los cinco elementos de la organización</span></h2>
+<ol>
+<li><strong>División del trabajo</strong> — descomponer en tareas especializadas.</li>
+<li><strong>Departamentalización</strong> — agrupar las tareas.</li>
+<li><strong>Jerarquía</strong> — definir quién reporta a quién.</li>
+<li><strong>Coordinación</strong> — hacer que las partes trabajen juntas.</li>
+<li><strong>Formalización</strong> — escribir lo suficiente para que no dependa de la memoria.</li>
+</ol>
+<h2 class="sec"><span class="sec-num">4.2</span><span>Formas de departamentalizar</span></h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Cuándo conviene</th>
+<th>Riesgo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Funcional</strong> (ventas, producción, finanzas)</td>
+<td>PYME, un solo negocio</td>
+<td>Silos: cada área optimiza lo suyo</td>
+</tr>
+<tr>
+<td><strong>Por producto</strong></td>
+<td>Líneas muy distintas</td>
+<td>Duplicación de costos</td>
+</tr>
+<tr>
+<td><strong>Geográfica</strong></td>
+<td>Sucursales dispersas</td>
+<td>Descoordinación</td>
+</tr>
+<tr>
+<td><strong>Por cliente</strong></td>
+<td>Segmentos con necesidades muy distintas</td>
+<td>Complejidad</td>
+</tr>
+<tr>
+<td><strong>Matricial</strong></td>
+<td>Proyectos que cruzan áreas</td>
+<td>Doble mando: viola Fayol y genera conflicto</td>
+</tr>
+<tr>
+<td><strong>Por procesos</strong></td>
+<td>Madurez alta, foco en el cliente</td>
+<td>Requiere gente polivalente</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Para una PYME de 10 a 60 personas: funcional, casi siempre.</strong> No te enamores de la matricial porque salió en un libro.</p>
+<h2 class="sec"><span class="sec-num">4.3</span><span>Diseño del organigrama</span></h2>
+<p><strong>Reglas prácticas:</strong></p>
+<ul>
+<li><strong>Tramo de control:</strong> entre 5 y 10 reportes directos para trabajo estandarizado; 3 a 6 para trabajo complejo o creativo. Si el dueño tiene 14 reportes directos, ese es un hallazgo.</li>
+<li><strong>Unidad de mando:</strong> un jefe por persona. Sin excepciones que no estén escritas.</li>
+<li><strong>Autoridad = Responsabilidad.</strong> Si el jefe de bodega responde por el inventario pero no puede rechazar una compra, el organigrama miente.</li>
+<li><strong>Niveles:</strong> cada nivel jerárquico agrega costo y distorsiona la información. Una PYME rara vez necesita más de 3.</li>
+<li><strong>Puestos, no personas.</strong> El organigrama se diseña para el negocio que quieres, no alrededor de la gente que tienes. Después, tristemente, se reconcilia con la realidad.</li>
+</ul>
+<h3>Centralización vs. descentralización</h3>
+<p>Pregunta que resuelve el 90% de las discusiones: <strong>¿Quién tiene mejor información para tomar esta decisión, y qué tan reversible es?</strong></p>
+<ul>
+<li>Decisión reversible + información abajo → <strong>descentraliza</strong>.</li>
+<li>Decisión irreversible + información arriba → <strong>centraliza</strong>.</li>
+</ul>
+<p>Herramienta concreta: una <strong>matriz de facultades de decisión</strong> con montos.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Decisión</th>
+<th>Hasta $X</th>
+<th>Hasta $Y</th>
+<th>Sobre $Y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compra de insumos</td>
+<td>Jefe de bodega</td>
+<td>Gerente</td>
+<td>Directorio</td>
+</tr>
+<tr>
+<td>Descuento comercial</td>
+<td>Vendedor (hasta 5%)</td>
+<td>Jefe de ventas (hasta 12%)</td>
+<td>Gerente</td>
+</tr>
+<tr>
+<td>Contratación</td>
+<td>—</td>
+<td>Jefe de área + Gerente</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Este documento de una página le devuelve al dueño de 5 a 10 horas semanales. Es de los regalos más grandes que puedes hacerle.</p>
+<h2 class="sec"><span class="sec-num">4.4</span><span>Descripción de cargos</span></h2>
+<p>Una buena descripción tiene <strong>siete campos y no más</strong>:</p>
+<ol>
+<li>Identificación (nombre del cargo, área, a quién reporta, a quién supervisa)</li>
+<li>Misión del cargo (una frase: para qué existe)</li>
+<li>Funciones principales (5 a 8, empezando con verbo en infinitivo)</li>
+<li>Indicadores de desempeño del cargo (2 a 4, medibles)</li>
+<li>Decisiones que puede tomar / debe consultar</li>
+<li>Perfil requerido (formación, experiencia, competencias)</li>
+<li>Condiciones (jornada, riesgos, ubicación)</li>
+</ol>
+<blockquote>
+<p><strong>Nota del veterano:</strong> El campo 4 es el que nadie pone y el que lo cambia todo. Un cargo sin indicador es una descripción de actividades. Un cargo con indicador es una promesa de resultados. Además, sin el campo 4 no puedes evaluar desempeño sin caer en la arbitrariedad.</p>
+</blockquote>
+<h2 class="sec"><span class="sec-num">4.5</span><span>Matriz RACI</span></h2>
+<p>Para cada proceso o proyecto, define por actividad:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Letra</th>
+<th>Rol</th>
+<th>Regla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>R</strong></td>
+<td>Responsible — quien ejecuta</td>
+<td>Puede haber varios</td>
+</tr>
+<tr>
+<td><strong>A</strong></td>
+<td>Accountable — quien responde ante el jefe</td>
+<td><strong>Exactamente uno.</strong> Siempre</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>Consulted — a quien se consulta antes</td>
+<td>Comunicación bidireccional</td>
+</tr>
+<tr>
+<td><strong>I</strong></td>
+<td>Informed — a quien se avisa después</td>
+<td>Unidireccional</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El 90% de los conflictos interáreas se disuelve al escribir la A.</strong> No es un tema de personalidades. Es que dos personas creían que la decisión era suya.</p>
+<h2 class="sec"><span class="sec-num">4.6</span><span>Enfoque a procesos</span></h2>
+<p>Este es el puente hacia ISO 9001 y hacia la excelencia operacional. Cambio mental:</p>
+<blockquote>
+<p><strong>La empresa no es un organigrama. Es una red de procesos que atraviesan el organigrama horizontalmente para entregarle valor al cliente.</strong></p>
+</blockquote>
+<p>El cliente no compra tu departamento de ventas. Compra el resultado de un proceso que pasa por ventas, producción, bodega y despacho. Y ese proceso solo es tan bueno como su eslabón peor coordinado.</p>
+<h3>Mapa de procesos (nivel 0)</h3>
+<div class="diagrama"><pre><code>    ┌────────────────── PROCESOS ESTRATÉGICOS ──────────────────┐
+    │  Dirección · Planificación · Gestión de calidad · Mejora  │
+    └───────────────────────────────────────────────────────────┘
+              │                                    ▲
+   REQUISITOS │                                    │ SATISFACCIÓN
+     CLIENTE  ▼                                    │   CLIENTE
+    ┌───────────────────── PROCESOS CLAVE ─────────────────────┐
+    │  Comercial ▶ Diseño ▶ Compras ▶ Producción ▶ Entrega ▶ Posventa │
+    └──────────────────────────────────────────────────────────┘
+              │                                    ▲
+              ▼                                    │
+    ┌──────────────────── PROCESOS DE APOYO ───────────────────┐
+    │  RRHH · Finanzas · Mantenimiento · TI · Infraestructura   │
+    └──────────────────────────────────────────────────────────┘
+</code></pre></div>
+<h3>Ficha de proceso (una hoja por proceso)</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nombre y código</td>
+<td></td>
+</tr>
+<tr>
+<td>Objetivo</td>
+<td></td>
+</tr>
+<tr>
+<td>Dueño del proceso</td>
+<td>Una persona, con autoridad</td>
+</tr>
+<tr>
+<td>Entradas / Proveedores</td>
+<td></td>
+</tr>
+<tr>
+<td>Salidas / Clientes</td>
+<td></td>
+</tr>
+<tr>
+<td>Actividades</td>
+<td>Flujograma</td>
+</tr>
+<tr>
+<td>Recursos</td>
+<td></td>
+</tr>
+<tr>
+<td>Indicadores</td>
+<td>1 a 3, con meta</td>
+</tr>
+<tr>
+<td>Riesgos y controles</td>
+<td></td>
+</tr>
+<tr>
+<td>Documentos asociados</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El "dueño del proceso" es el concepto revolucionario.</strong> En una PYME funcional, el proceso de "entrega a tiempo" no tiene dueño: tiene cuatro jefes que se culpan mutuamente. Nombrar un dueño de proceso —aunque no sea jefe de nadie— transforma la conversación.</p>
+<h2 class="sec"><span class="sec-num">4.7</span><span>Manuales: los justos y necesarios</span></h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Manual</th>
+<th>Contiene</th>
+<th>¿Lo necesita una PYME?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>De organización</td>
+<td>Organigrama, funciones, cargos</td>
+<td>Sí, versión corta</td>
+</tr>
+<tr>
+<td>De procedimientos</td>
+<td>Los procesos críticos documentados</td>
+<td>Solo los 5–8 críticos</td>
+</tr>
+<tr>
+<td>De políticas</td>
+<td>Criterios de decisión</td>
+<td>Sí, breve</td>
+</tr>
+<tr>
+<td>De calidad</td>
+<td><em>(Ya no es obligatorio en ISO 9001:2015)</em></td>
+<td>No, salvo que el cliente lo exija</td>
+</tr>
+<tr>
+<td>De inducción / bienvenida</td>
+<td>Cultura, reglas, seguridad, primeros 30 días</td>
+<td><strong>Sí, y es el de mejor retorno</strong></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Regla del veterano:</strong> <em>Documenta el proceso solo cuando el costo de que salga mal supere el costo de escribirlo.</em> Y siempre: <strong>el que ejecuta el proceso, lo escribe.</strong> Si tú, el practicante, escribes el procedimiento de bodega, es tu procedimiento y morirá cuando te vayas. Si lo escribe el bodeguero (contigo facilitando y dándole formato), es suyo y va a defenderlo.</p>
+</blockquote>
+<h2 class="sec"><span class="sec-num">4.8</span><span>Evaluación del Módulo 4</span></h2>
+<p><strong>Entregables:</strong>
+1. Organigrama actual (real, no el oficial) vs. organigrama propuesto, con justificación de cada cambio.
+2. Mapa de procesos nivel 0 de la empresa.
+3. Matriz de facultades de decisión con montos, validada con el dueño.
+4. Una descripción de cargo completa, del puesto más crítico de la empresa.
+5. RACI de un proceso interáreas conflictivo.</p>
+<p><strong>Pregunta trampa para pensar:</strong> ¿Qué pasa si el organigrama que propones deja en evidencia que un puesto (ocupado por el cuñado del dueño) no tiene razón de existir? Escribe tu respuesta antes de leer el Módulo 9. Después, reléela.</p>
+      </div>
+      <div class="pie">
+        <button class="leido" type="button" data-id="m4">
+          <span class="casilla" aria-hidden="true"></span><span class="leido-txt">Marcar como estudiado</span>
+        </button>
+        <a class="arriba" href="#regla">Volver al índice ↑</a>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="bloque bloque--modulo" id="m5">
+  <details class="modulo" data-id="m5">
+    <summary class="placa">
+      <span class="placa-num">05</span>
+      <span class="placa-txt">
+        <span class="placa-fase">Dirección</span>
+        <span class="placa-titulo">Dirección</span>
+      </span>
+      <span class="placa-meta">
+        <span class="min">9 min</span>
+        <span class="signo" aria-hidden="true"></span>
+      </span>
+    </summary>
+    <div class="cuerpo">
+      <div class="cinta" aria-hidden="true"></div>
+      <div class="prosa">
+        <blockquote>
+<p><em>"Se administran recursos. Se lidera a personas."</em>
+La planeación y la organización son ajedrez. La dirección es póker: hay gente al otro lado de la mesa.</p>
+</blockquote>
+<h2 class="sec"><span class="sec-num">5.1</span><span>Toma de decisiones</span></h2>
+<h3>El proceso racional (y por qué nunca se cumple del todo)</h3>
+<ol>
+<li>Definir el problema (el paso que todos se saltan)</li>
+<li>Identificar criterios de decisión y ponderarlos</li>
+<li>Generar alternativas — <strong>mínimo tres</strong></li>
+<li>Evaluar contra criterios</li>
+<li>Decidir</li>
+<li>Implementar</li>
+<li>Evaluar el resultado</li>
+</ol>
+<p><strong>El paso 3 es donde se pierde la partida.</strong> Si tienes dos alternativas, no tienes alternativas: tienes un dilema. Los dilemas se resuelven mal. Obliga siempre a una tercera opción.</p>
+<h3>Matriz de decisión ponderada</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Peso</th>
+<th>Alt. A</th>
+<th>Alt. B</th>
+<th>Alt. C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Costo</td>
+<td>30%</td>
+<td>8 → 2,4</td>
+<td>5 → 1,5</td>
+<td>9 → 2,7</td>
+</tr>
+<tr>
+<td>Rapidez</td>
+<td>25%</td>
+<td>6 → 1,5</td>
+<td>9 → 2,25</td>
+<td>4 → 1,0</td>
+</tr>
+<tr>
+<td>Riesgo (invertido)</td>
+<td>25%</td>
+<td>7 → 1,75</td>
+<td>4 → 1,0</td>
+<td>8 → 2,0</td>
+</tr>
+<tr>
+<td>Impacto en cliente</td>
+<td>20%</td>
+<td>5 → 1,0</td>
+<td>9 → 1,8</td>
+<td>6 → 1,2</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td>100%</td>
+<td><strong>6,65</strong></td>
+<td><strong>6,55</strong></td>
+<td><strong>6,90</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cuidado:</strong> la matriz no decide. <strong>Ordena el pensamiento y hace explícitos los supuestos.</strong> Si el resultado te incomoda, revisa los pesos: probablemente tu intuición sabe algo que no escribiste. Ese es su verdadero valor.</p>
+<h3>Sesgos que van a arruinar tus decisiones</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Sesgo</th>
+<th>Cómo se manifiesta</th>
+<th>Antídoto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Confirmación</strong></td>
+<td>Buscas datos que apoyan lo que ya creías</td>
+<td>Nombra un abogado del diablo formal</td>
+</tr>
+<tr>
+<td><strong>Costos hundidos</strong></td>
+<td>"Ya invertimos mucho para parar ahora"</td>
+<td>La plata gastada es irrecuperable. Solo importa el futuro</td>
+</tr>
+<tr>
+<td><strong>Anclaje</strong></td>
+<td>El primer número dicho contamina toda la negociación</td>
+<td>Estima antes de escuchar la cifra ajena</td>
+</tr>
+<tr>
+<td><strong>Exceso de confianza</strong></td>
+<td>El dueño "conoce a su cliente" hace 20 años</td>
+<td>Pide el dato. Amablemente</td>
+</tr>
+<tr>
+<td><strong>Disponibilidad</strong></td>
+<td>Decides por el caso reciente y vívido</td>
+<td>Mira la serie histórica completa</td>
+</tr>
+<tr>
+<td><strong>Statu quo</strong></td>
+<td>"Siempre lo hemos hecho así"</td>
+<td>Pregunta: si empezáramos hoy de cero, ¿lo haríamos así?</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Costo de oportunidad</h3>
+<p><strong>La decisión no es "¿esto conviene?" sino "¿esto es lo mejor que puedo hacer con estos recursos?"</strong> Toda hora que el equipo invierte en el proyecto A es una hora que no invierte en B. La PYME tiene una capacidad de proyectos muy limitada: <strong>típicamente uno grande a la vez.</strong> Respeta eso o vas a tener seis proyectos al 40% de avance.</p>
+<h2 class="sec"><span class="sec-num">5.2</span><span>Motivación: lo que la evidencia dice</span></h2>
+<h3>Maslow — útil como metáfora, débil como ciencia</h3>
+<p>La pirámide (fisiológicas → seguridad → sociales → estima → autorrealización) es intuitiva pero nunca fue validada empíricamente en su forma estricta. <strong>Úsala como recordatorio, no como ley:</strong> no le hables de "propósito" a alguien que no llega a fin de mes.</p>
+<h3>Herzberg — la teoría más práctica para una PYME</h3>
+<p>Dos factores <strong>independientes</strong>:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th><strong>Higiénicos</strong> (evitan insatisfacción)</th>
+<th><strong>Motivadores</strong> (generan satisfacción)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Salario</td>
+<td>Logro</td>
+</tr>
+<tr>
+<td>Condiciones de trabajo</td>
+<td>Reconocimiento</td>
+</tr>
+<tr>
+<td>Supervisión</td>
+<td>El trabajo en sí</td>
+</tr>
+<tr>
+<td>Políticas de la empresa</td>
+<td>Responsabilidad</td>
+</tr>
+<tr>
+<td>Seguridad laboral</td>
+<td>Crecimiento y desarrollo</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>La consecuencia práctica es enorme:</strong> subir el sueldo elimina el enojo, pero no crea motivación. Un buen sueldo mal acompañado produce gente que no se queja y tampoco se esfuerza. Y al revés: no puedes motivar con "propósito" a alguien cuyos factores higiénicos están rotos.</p>
+<h3>Autodeterminación (Deci &amp; Ryan) — el modelo moderno</h3>
+<p>Tres necesidades psicológicas:</p>
+<ul>
+<li><strong>Autonomía:</strong> tener voz sobre cómo hago mi trabajo.</li>
+<li><strong>Competencia:</strong> sentir que soy bueno y que mejoro.</li>
+<li><strong>Relación:</strong> importarle a alguien y que me importe.</li>
+</ul>
+<p>Y el hallazgo incómodo: los <strong>incentivos monetarios por desempeño</strong> funcionan bien para tareas mecánicas y repetitivas, y pueden <strong>deteriorar</strong> el desempeño en tareas que requieren juicio, creatividad o cooperación. Piénsalo dos veces antes de proponerle al dueño un bono por unidades producidas en un taller donde también importa la calidad.</p>
+<h3>McClelland — para asignar personas a puestos</h3>
+<p>Cada persona tiene un motor dominante: <strong>logro</strong> (quiere metas y feedback), <strong>poder</strong> (quiere influir), <strong>afiliación</strong> (quiere pertenecer). Un excelente vendedor con alta necesidad de logro suele ser un pésimo jefe de ventas si su motor no es el poder social. Promover al mejor operario a supervisor sin verificar esto es cómo se pierden simultáneamente un buen operario y un buen supervisor.</p>
+<h2 class="sec"><span class="sec-num">5.3</span><span>Liderazgo</span></h2>
+<h3>Liderazgo situacional (Hersey–Blanchard)</h3>
+<p><strong>No existe un estilo correcto. Existe el estilo correcto para esta persona en esta tarea.</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Nivel de desarrollo del colaborador</th>
+<th>Estilo del líder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>D1</strong> — Poca competencia, mucho entusiasmo (novato)</td>
+<td><strong>Dirigir</strong>: instrucciones específicas, supervisión estrecha</td>
+</tr>
+<tr>
+<td><strong>D2</strong> — Algo de competencia, poco compromiso (desilusionado)</td>
+<td><strong>Instruir/Persuadir</strong>: explica el porqué, apoya</td>
+</tr>
+<tr>
+<td><strong>D3</strong> — Alta competencia, compromiso variable (inseguro)</td>
+<td><strong>Apoyar</strong>: escucha, facilita, comparte la decisión</td>
+</tr>
+<tr>
+<td><strong>D4</strong> — Alta competencia, alto compromiso (experto)</td>
+<td><strong>Delegar</strong>: entrega el objetivo y quítate del camino</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tú, practicante, eres D1 en casi todo.</strong> Pide dirección explícita sin vergüenza. Y cuando en tres meses seas D3 en algo, pide que te suelten.</p>
+<p><strong>El error del jefe de PYME:</strong> trata a todos como D1 (microgestiona al experto, que renuncia) o a todos como D4 (abandona al novato, que fracasa).</p>
+<h3>Feedback: modelo SBI</h3>
+<ul>
+<li><strong>S</strong>ituación: cuándo y dónde. <em>"Ayer en la reunión de las 9..."</em></li>
+<li><strong>B</strong>ehavior (conducta): qué observaste, sin interpretar. <em>"...interrumpiste a Ana tres veces..."</em></li>
+<li><strong>I</strong>mpacto: qué efecto tuvo. <em>"...y ella no terminó de explicar el problema del despacho, que era el punto de la reunión."</em></li>
+</ul>
+<p>Y después: <strong>silencio.</strong> Deja que la persona hable.</p>
+<p><strong>Lo que nunca haces:</strong> feedback negativo en público, feedback acumulado ("y además, hace seis meses..."), o feedback sobre la persona en lugar de la conducta ("eres desordenado" ≠ "las tres últimas planillas llegaron incompletas").</p>
+<p><strong>Lo que sí haces:</strong> reconocimiento en público, específico y oportuno. Es gratis y es el recurso más desaprovechado en toda PYME del planeta.</p>
+<h2 class="sec"><span class="sec-num">5.4</span><span>Comunicación organizacional</span></h2>
+<p><strong>Axioma:</strong> la información se degrada al bajar por la jerarquía y se embellece al subir.</p>
+<ul>
+<li><strong>Hacia abajo:</strong> repite el mensaje 7 veces por 3 canales distintos. Lo que a ti te parece redundante, para el resto es la primera vez.</li>
+<li><strong>Hacia arriba:</strong> la gente le dice al jefe lo que el jefe quiere oír. Si el dueño reacciona mal a las malas noticias, dejará de recibirlas. Y una empresa donde las malas noticias no suben es una empresa ciega.</li>
+<li><strong>Horizontal:</strong> aquí es donde se pierde el dinero. Ventas promete lo que producción no puede.</li>
+</ul>
+<p><strong>Rituales de comunicación que sí funcionan en una PYME</strong> (y que puedes proponer sin gastar un peso):</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Ritual</th>
+<th>Frecuencia</th>
+<th>Duración</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reunión diaria de pie (<em>daily</em>)</td>
+<td>Diaria</td>
+<td>10 min</td>
+<td>Qué se hizo, qué se hará, qué bloquea</td>
+</tr>
+<tr>
+<td>Reunión táctica semanal</td>
+<td>Semanal</td>
+<td>60 min</td>
+<td>Revisión de indicadores + resolución de bloqueos</td>
+</tr>
+<tr>
+<td>Revisión mensual de resultados</td>
+<td>Mensual</td>
+<td>90 min</td>
+<td>Números, desviaciones, acciones</td>
+</tr>
+<tr>
+<td>Revisión estratégica trimestral</td>
+<td>Trimestral</td>
+<td>Media jornada</td>
+<td>OKR, entorno, ajustes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>La regla:</strong> ninguna reunión sin agenda previa, sin dueño, sin acta con compromisos (<strong>qué, quién, cuándo</strong>), y sin revisar los compromisos de la reunión anterior. Esa última parte es la que hace que las reuniones dejen de ser teatro.</p>
+<h2 class="sec"><span class="sec-num">5.5</span><span>Conflicto y negociación</span></h2>
+<p>El conflicto no es malo. <strong>La ausencia de conflicto en un equipo suele significar miedo o indiferencia.</strong> Lo malo es el conflicto personal; lo bueno es el conflicto sobre ideas.</p>
+<h3>Modelo Thomas-Kilmann</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Estilo</th>
+<th>Asertividad</th>
+<th>Cooperación</th>
+<th>Cuándo usarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Competir</td>
+<td>Alta</td>
+<td>Baja</td>
+<td>Emergencia, temas de seguridad, decisiones impopulares necesarias</td>
+</tr>
+<tr>
+<td>Colaborar</td>
+<td>Alta</td>
+<td>Alta</td>
+<td>Cuando ambos intereses son importantes y hay tiempo</td>
+</tr>
+<tr>
+<td>Comprometer</td>
+<td>Media</td>
+<td>Media</td>
+<td>Cuando hay que cerrar rápido y el tema no es vital</td>
+</tr>
+<tr>
+<td>Evitar</td>
+<td>Baja</td>
+<td>Baja</td>
+<td>Cuando el tema es trivial o los ánimos están calientes</td>
+</tr>
+<tr>
+<td>Ceder</td>
+<td>Baja</td>
+<td>Alta</td>
+<td>Cuando el otro tiene razón o la relación vale más que el punto</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Negociación: intereses, no posiciones (Fisher &amp; Ury)</h3>
+<ul>
+<li><strong>Posición:</strong> lo que la persona dice que quiere. <em>"Necesito un aumento del 20%."</em></li>
+<li><strong>Interés:</strong> por qué lo quiere. <em>"Mi arriendo subió y siento que gano menos que el nuevo."</em></li>
+</ul>
+<p>Los intereses casi siempre admiten más soluciones que las posiciones.</p>
+<p>Y siempre calcula tu <strong>MAAN/BATNA</strong> (Mejor Alternativa a un Acuerdo Negociado) antes de sentarte. Tu poder en la mesa no viene de tu argumento: viene de lo bien que estás si te paras y te vas.</p>
+<h2 class="sec"><span class="sec-num">5.6</span><span>Cultura organizacional</span></h2>
+<blockquote>
+<p><strong>"La cultura se come a la estrategia en el desayuno."</strong> — atribuido a Peter Drucker</p>
+</blockquote>
+<p>Cultura = el conjunto de supuestos compartidos sobre "cómo se hacen las cosas aquí". Se manifiesta en tres capas (Schein):</p>
+<ol>
+<li><strong>Artefactos:</strong> lo visible. Uniformes, horarios, cómo se saluda, si hay puertas cerradas.</li>
+<li><strong>Valores declarados:</strong> lo que dice el cuadro de la pared.</li>
+<li><strong>Supuestos básicos:</strong> lo que realmente se cree. <em>Invisible, inconsciente, y el que manda.</em></li>
+</ol>
+<p><strong>Cómo diagnosticas la cultura real, no la declarada:</strong> observa <strong>a quién se asciende, qué se tolera y qué se castiga.</strong> Si la empresa dice que valora la calidad pero asciende al vendedor que promete plazos imposibles, la cultura real es "vender por sobre todo". Y todo tu sistema de calidad va a fracasar contra eso.</p>
+<p><strong>Cómo se cambia la cultura:</strong> no con afiches. Se cambia modificando <strong>conductas, incentivos y consecuencias</strong>. La cultura es el residuo del comportamiento repetido de los líderes. Cambia lo que el líder hace un lunes cualquiera, y en dos años cambiaste la cultura.</p>
+<h2 class="sec"><span class="sec-num">5.7</span><span>Evaluación del Módulo 5</span></h2>
+<p><strong>Práctico:</strong>
+1. Asiste a tres reuniones. Cronometra cuánto tiempo se habla de problemas vs. de soluciones vs. de personas. Presenta el dato.
+2. Aplica el eNPS anónimo. Cruza el resultado con la rotación por área.
+3. Identifica la brecha entre valores declarados y cultura real, usando las tres evidencias de Schein (a quién se asciende, qué se tolera, qué se castiga).
+4. Da un feedback SBI real a alguien. Escribe qué pasó y qué aprendiste.</p>
+<p><strong>Reflexión:</strong> Deming sostenía que la mayoría de los problemas son del sistema, no de las personas. ¿Cómo cambia eso tu forma de dar feedback?</p>
+      </div>
+      <div class="pie">
+        <button class="leido" type="button" data-id="m5">
+          <span class="casilla" aria-hidden="true"></span><span class="leido-txt">Marcar como estudiado</span>
+        </button>
+        <a class="arriba" href="#regla">Volver al índice ↑</a>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="bloque bloque--modulo" id="m6">
+  <details class="modulo" data-id="m6">
+    <summary class="placa">
+      <span class="placa-num">06</span>
+      <span class="placa-txt">
+        <span class="placa-fase">Control</span>
+        <span class="placa-titulo">Control</span>
+      </span>
+      <span class="placa-meta">
+        <span class="min">6 min</span>
+        <span class="signo" aria-hidden="true"></span>
+      </span>
+    </summary>
+    <div class="cuerpo">
+      <div class="cinta" aria-hidden="true"></div>
+      <div class="prosa">
+        <blockquote>
+<p><em>"Lo que no se mide no se puede mejorar."</em> — Pero cuidado, porque <strong>lo que se mide se manipula.</strong>
+Las dos frases son verdad. Vivir con esa tensión es ser un buen administrador.</p>
+</blockquote>
+<h2 class="sec"><span class="sec-num">6.1</span><span>El ciclo de control</span></h2>
+<div class="diagrama"><pre><code>   1. Establecer estándares  ──▶  2. Medir el desempeño real
+              ▲                              │
+              │                              ▼
+   4. Corregir (o ajustar   ◀──  3. Comparar contra el estándar
+      el estándar)                    ¿Desviación significativa?
+</code></pre></div>
+<p><strong>Punto crítico:</strong> el paso 4 debe atacar la <strong>causa</strong>, no el síntoma. Y a veces la corrección correcta es <strong>cambiar el estándar</strong> porque era irreal. Un estándar que nunca se cumple no disciplina: enseña que las metas son ficción.</p>
+<h2 class="sec"><span class="sec-num">6.2</span><span>Tipos de control por momento</span></h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Cuándo actúa</th>
+<th>Ejemplo</th>
+<th>Costo relativo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Preventivo / previo</strong></td>
+<td>Antes del proceso</td>
+<td>Selección de proveedores, capacitación, poka-yoke</td>
+<td>$</td>
+</tr>
+<tr>
+<td><strong>Concurrente</strong></td>
+<td>Durante</td>
+<td>Supervisión, control estadístico de proceso</td>
+<td>$$</td>
+</tr>
+<tr>
+<td><strong>Posterior / de retroalimentación</strong></td>
+<td>Después</td>
+<td>Auditoría, estados financieros, encuesta de satisfacción</td>
+<td>$$$$</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Ley de los costos de calidad (regla del 1-10-100):</strong> prevenir un defecto cuesta $1. Detectarlo internamente cuesta $10. Que lo detecte el cliente cuesta $100 (más la reputación, que no tiene precio conocido).</p>
+<p>Casi toda PYME concentra su control en el nivel posterior: revisa lo que ya salió mal. <strong>Tu trabajo es mover el control hacia la izquierda.</strong></p>
+</blockquote>
+<p><strong>Poka-yoke</strong> (a prueba de errores): diseña el proceso para que el error sea físicamente imposible. El conector USB que solo entra en un sentido. El formulario que no deja avanzar sin el RUT. Es el control más barato y elegante que existe.</p>
+<h2 class="sec"><span class="sec-num">6.3</span><span>Indicadores: cómo construir uno que no mienta</span></h2>
+<h3>Anatomía de un KPI</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nombre</td>
+<td>Entregas a tiempo (OTIF)</td>
+</tr>
+<tr>
+<td>Definición operativa</td>
+<td>Pedidos entregados completos en la fecha comprometida / total de pedidos</td>
+</tr>
+<tr>
+<td>Fuente del dato</td>
+<td>Sistema de despacho, campo "fecha real"</td>
+</tr>
+<tr>
+<td>Fórmula exacta</td>
+<td>(N.º OTIF / N.º pedidos) × 100</td>
+</tr>
+<tr>
+<td>Frecuencia</td>
+<td>Semanal</td>
+</tr>
+<tr>
+<td>Responsable del dato</td>
+<td>Jefe de despacho</td>
+</tr>
+<tr>
+<td>Meta y umbral</td>
+<td>Meta 96%; alerta bajo 90%</td>
+</tr>
+<tr>
+<td>Línea base</td>
+<td>78% (promedio ene–mar)</td>
+</tr>
+<tr>
+<td>Qué hago si se desvía</td>
+<td>Protocolo de acción correctiva</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Sin "definición operativa" no hay KPI.</strong> Si no está escrito qué cuenta como "a tiempo" (¿la fecha prometida original o la reprogramada?), cada área va a reportar un número distinto y las reuniones se convertirán en discusiones sobre el dato en vez de sobre el problema.</p>
+<h3>Indicadores de resultado vs. indicadores guía</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Resultado (<em>lagging</em>)</th>
+<th>Guía (<em>leading</em>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qué mide</td>
+<td>El pasado</td>
+<td>La causa del futuro</td>
+</tr>
+<tr>
+<td>Ejemplo</td>
+<td>Ventas del mes</td>
+<td>Reuniones de prospección</td>
+</tr>
+<tr>
+<td>Ejemplo</td>
+<td>Accidentes laborales</td>
+<td>Condiciones inseguras reportadas</td>
+</tr>
+<tr>
+<td>Ejemplo</td>
+<td>Rotación de personal</td>
+<td>eNPS, ausentismo</td>
+</tr>
+<tr>
+<td>¿Puedes influirlo hoy?</td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Todo tablero necesita ambos.</strong> Un tablero solo con indicadores de resultado es un espejo retrovisor. No conduces mirando el retrovisor.</p>
+<h3>Balanced Scorecard (Kaplan &amp; Norton)</h3>
+<p>Cuatro perspectivas encadenadas por una <strong>relación causal</strong>:</p>
+<div class="diagrama"><pre><code>   FINANCIERA        ¿Qué resultados esperan los dueños?
+       ▲                          Rentabilidad, flujo, crecimiento
+       │ se logra si...
+   CLIENTES          ¿Cómo debe vernos el cliente?
+       ▲                          NPS, retención, participación
+       │ se logra si...
+   PROCESOS INTERNOS ¿En qué debemos ser excelentes?
+       ▲                          Calidad, ciclo, costo, OTIF
+       │ se logra si...
+   APRENDIZAJE Y     ¿Cómo sostenemos la capacidad de mejorar?
+   CRECIMIENTO                    Competencias, clima, sistemas
+</code></pre></div>
+<p><strong>Lo valioso del BSC no son las cajas: es el mapa estratégico</strong>, la hipótesis explícita de causa-efecto. "Si capacito a los despachadores (aprendizaje), reduzco errores de picking (procesos), sube la entrega a tiempo (cliente), suben las recompras y baja el costo de reproceso (financiera)."</p>
+<p>Escribe esa cadena. Si no puedes escribirla, tu indicador no sirve para nada.</p>
+<blockquote>
+<p><strong>Nota del veterano:</strong> una PYME no necesita 25 indicadores. Necesita <strong>de 5 a 8</strong>, revisados religiosamente todas las semanas. Un tablero de 25 KPIs que se mira una vez al trimestre vale menos que 5 que se miran cada lunes a las 9.</p>
+</blockquote>
+<h2 class="sec"><span class="sec-num">6.4</span><span>La Ley de Goodhart y el lado oscuro de medir</span></h2>
+<blockquote>
+<p><strong>"Cuando una medida se convierte en objetivo, deja de ser una buena medida."</strong></p>
+</blockquote>
+<p>Lo que pasa en la vida real:</p>
+<ul>
+<li>Mides llamadas de ventas → el vendedor hace llamadas de 20 segundos.</li>
+<li>Mides tiempo de atención → el técnico cierra tickets sin resolver.</li>
+<li>Mides unidades producidas → sube el retrabajo.</li>
+<li>Mides "cero accidentes" con bono → dejan de reportar accidentes.</li>
+</ul>
+<p><strong>Antídotos:</strong>
+1. <strong>Pares de indicadores en tensión.</strong> Nunca midas velocidad sin medir calidad. Nunca midas costo sin medir servicio.
+2. <strong>No ates la compensación variable a un indicador único.</strong>
+3. <strong>Pregunta siempre:</strong> "¿Cómo haría trampa yo con este indicador?" Y protege esa vía.</p>
+<h2 class="sec"><span class="sec-num">6.5</span><span>Controles específicos</span></h2>
+<h3>Control financiero</h3>
+<ul>
+<li>Flujo de caja proyectado a 13 semanas, actualizado cada viernes.</li>
+<li>Análisis de desviaciones presupuestarias (variación de precio vs. variación de cantidad).</li>
+<li>Antigüedad de cuentas por cobrar (<em>aging</em>), con política de cobranza escalonada.</li>
+<li>Arqueos y conciliaciones bancarias.</li>
+</ul>
+<h3>Control de inventarios</h3>
+<ul>
+<li><strong>Clasificación ABC:</strong> el 20% de los ítems (A) representa el 80% del valor. Cuéntalos mensualmente. Los C, una vez al año.</li>
+<li><strong>Inventario cíclico</strong> en lugar de la toma anual traumática.</li>
+<li><strong>Punto de reorden:</strong> <code>PR = (Demanda diaria × Tiempo de reposición) + Stock de seguridad</code></li>
+<li><strong>Exactitud de inventario:</strong> ítems correctos / ítems contados. Bajo 95% no puedes planificar nada.</li>
+</ul>
+<h3>Control de calidad</h3>
+<ul>
+<li>Carta de control (Shewhart): distingue <strong>variación común</strong> (del sistema, no la toques) de <strong>variación especial</strong> (una causa asignable, investígala).</li>
+<li><strong>La regla de oro de Deming:</strong> reaccionar a la variación común como si fuera especial (<em>tampering</em>) <strong>empeora</strong> el proceso. Cuando el dueño pregunta "¿por qué esta semana vendimos 3% menos?", muchas veces la respuesta correcta y honesta es: <strong>"por azar"</strong>.</li>
+</ul>
+<h3>Control interno y segregación de funciones</h3>
+<p>Nunca una misma persona debe: <strong>autorizar</strong>, <strong>ejecutar</strong>, <strong>custodiar</strong> y <strong>registrar</strong> la misma transacción. En una PYME de 8 personas esto parece imposible, pero al menos separa <strong>quien maneja la plata de quien registra la plata</strong>. La mayoría de los fraudes internos en PYMES no ocurren por gente mala: ocurren porque el sistema hizo la tentación fácil y la detección improbable.</p>
+<h2 class="sec"><span class="sec-num">6.6</span><span>De la no conformidad a la mejora</span></h2>
+<div class="diagrama"><pre><code>  Detectar → Contener (acción inmediata) → Analizar causa raíz (5 porqués / Ishikawa)
+      → Acción correctiva (elimina la causa) → Verificar eficacia → Estandarizar
+</code></pre></div>
+<p><strong>Distinciones que casi nadie hace bien y que en una auditoría ISO te preguntan:</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Corrección</strong></td>
+<td>Arreglar el problema puntual. Reprocesar la pieza</td>
+</tr>
+<tr>
+<td><strong>Acción correctiva</strong></td>
+<td>Eliminar la <strong>causa</strong> para que no vuelva a ocurrir</td>
+</tr>
+<tr>
+<td><strong>Acción preventiva</strong></td>
+<td><em>(ISO 9001:2015 la sustituyó por el pensamiento basado en riesgos)</em></td>
+</tr>
+</tbody>
+</table></div>
+<p>Si tu empresa hace muchas correcciones y pocas acciones correctivas, va a vivir apagando el mismo incendio para siempre.</p>
+<h2 class="sec"><span class="sec-num">6.7</span><span>Evaluación del Módulo 6</span></h2>
+<p><strong>Entregables:</strong>
+1. Tablero de control con 6 indicadores (mínimo 2 <em>leading</em>), cada uno con su ficha completa de 6.3.
+2. Mapa estratégico BSC con la cadena causal escrita en prosa.
+3. Análisis de Pareto de las no conformidades / reclamos de los últimos 6 meses.
+4. Un análisis de causa raíz completo, con acción correctiva y plan de verificación de eficacia.
+5. Cálculo de exactitud de inventario y clasificación ABC.</p>
+<p><strong>Pregunta de examen:</strong> Diseña un indicador para el área de despacho. Ahora explica cómo lo manipularías si tu bono dependiera de él. Ahora rediséñalo, o agrégale su indicador de tensión.</p>
+      </div>
+      <div class="pie">
+        <button class="leido" type="button" data-id="m6">
+          <span class="casilla" aria-hidden="true"></span><span class="leido-txt">Marcar como estudiado</span>
+        </button>
+        <a class="arriba" href="#regla">Volver al índice ↑</a>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="bloque bloque--modulo" id="m7">
+  <details class="modulo" data-id="m7">
+    <summary class="placa">
+      <span class="placa-num">07</span>
+      <span class="placa-txt">
+        <span class="placa-fase">Norma</span>
+        <span class="placa-titulo">ISO 9001 aplicada a la PYME</span>
+      </span>
+      <span class="placa-meta">
+        <span class="min">11 min</span>
+        <span class="signo" aria-hidden="true"></span>
+      </span>
+    </summary>
+    <div class="cuerpo">
+      <div class="cinta" aria-hidden="true"></div>
+      <div class="prosa">
+        <blockquote>
+<p><em>"La certificación no te hace bueno. Te obliga a ser consistente. Y la consistencia, con el tiempo, te hace bueno."</em></p>
+</blockquote>
+<h2 class="sec"><span class="sec-num">7.1</span><span>Qué es y qué NO es ISO 9001</span></h2>
+<p><strong>ISO 9001 es un modelo de sistema de gestión de la calidad.</strong> No dice cómo hacer tu producto. Dice cómo gestionar tu empresa para que el producto salga bien <strong>siempre</strong>, y para que cuando salga mal, aprendas.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>ISO 9001 <strong>es</strong></th>
+<th>ISO 9001 <strong>no es</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un marco de gestión</td>
+<td>Un sello de calidad del producto</td>
+</tr>
+<tr>
+<td>Enfoque a procesos + riesgos</td>
+<td>Una montaña de papeles</td>
+</tr>
+<tr>
+<td>Una disciplina de mejora</td>
+<td>Una garantía de rentabilidad</td>
+</tr>
+<tr>
+<td>Auditable por terceros</td>
+<td>Obligatoria (salvo que un cliente la exija)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El fracaso típico:</strong> la empresa contrata un consultor que le entrega 300 documentos, aprueba la auditoría, cuelga el certificado y sigue trabajando exactamente igual. Ha comprado un cuadro caro. <strong>Eso no es calidad: es cosmética certificada.</strong></p>
+<blockquote>
+<p><strong>Nota del veterano:</strong> Nunca propongas certificar el primer año. Propón <strong>implementar el sistema</strong>. Certifica cuando el sistema ya esté vivo o cuando un cliente grande lo exija como condición de compra (que es, honestamente, la razón por la que el 70% de las PYMES certifica). Si el sistema es real, la auditoría es un trámite. Si el sistema es de papel, la auditoría es un teatro y a la larga te sale más caro.</p>
+</blockquote>
+<h2 class="sec"><span class="sec-num">7.2</span><span>Los 7 principios de gestión de la calidad</span></h2>
+<p>Vienen de ISO 9000 y son la base filosófica. Nota cuánto se parecen a todo lo que ya vimos:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Principio</th>
+<th>Traducción práctica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. <strong>Enfoque al cliente</strong></td>
+<td>Calidad es lo que el cliente percibe, no lo que tú crees que hiciste bien</td>
+</tr>
+<tr>
+<td>2. <strong>Liderazgo</strong></td>
+<td>Si el dueño no lo cree, no va a pasar. Punto</td>
+</tr>
+<tr>
+<td>3. <strong>Compromiso de las personas</strong></td>
+<td>La calidad la hace quien opera, no quien inspecciona</td>
+</tr>
+<tr>
+<td>4. <strong>Enfoque a procesos</strong></td>
+<td>Gestiona el flujo, no los departamentos</td>
+</tr>
+<tr>
+<td>5. <strong>Mejora</strong></td>
+<td>Es un objetivo permanente, no un proyecto</td>
+</tr>
+<tr>
+<td>6. <strong>Toma de decisiones basada en la evidencia</strong></td>
+<td>Datos, no anécdotas</td>
+</tr>
+<tr>
+<td>7. <strong>Gestión de las relaciones</strong></td>
+<td>Tus proveedores son parte de tu calidad</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec"><span class="sec-num">7.3</span><span>El corazón: PHVA + enfoque a procesos + pensamiento basado en riesgos</span></h2>
+<h3>El ciclo PHVA (Deming / Shewhart)</h3>
+<div class="diagrama"><pre><code>        ┌─────────────┐         ┌─────────────┐
+        │  PLANIFICAR │ ──────▶ │    HACER    │
+        │  Objetivos, │         │  Ejecutar   │
+        │  procesos,  │         │  lo planeado│
+        │  recursos   │         │             │
+        └──────▲──────┘         └──────┬──────┘
+               │                       │
+        ┌──────┴──────┐         ┌──────▼──────┐
+        │    ACTUAR   │ ◀────── │  VERIFICAR  │
+        │  Corregir y │         │  Medir vs.  │
+        │ estandarizar│         │  lo planeado│
+        └─────────────┘         └─────────────┘
+</code></pre></div>
+<p><strong>Fíjate en algo hermoso:</strong> PHVA <strong>es</strong> el proceso administrativo. Planificar = Planeación. Hacer = Organización + Dirección. Verificar = Control. Actuar = el cierre del ciclo que reinicia la planeación. Fayol y Deming están diciendo lo mismo con distinto vocabulario, con 40 años de distancia.</p>
+<p>Y una precisión que casi todos pasan por alto: <strong>la "A" de Actuar no es solo corregir. Es estandarizar lo que funcionó.</strong> Si mejoras un proceso y no fijas el nuevo estándar, en tres meses volvió a como estaba. Los japoneses lo llaman <strong>SDCA</strong> (Standardize-Do-Check-Act): la rueda de estandarización que sostiene la rueda de mejora para que no ruede cuesta abajo.</p>
+<h3>Pensamiento basado en riesgos</h3>
+<p>En la versión 2015 desapareció la "acción preventiva" como cláusula separada, porque <strong>todo el sistema se volvió preventivo.</strong> La lógica:</p>
+<p>Para cada proceso: <code>¿Qué puede salir mal? → ¿Qué probabilidad tiene? → ¿Qué impacto? → ¿Qué hacemos?</code></p>
+<p><strong>Matriz de riesgos simple (suficiente para una PYME):</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Impacto Bajo</th>
+<th>Impacto Medio</th>
+<th>Impacto Alto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Prob. Alta</strong></td>
+<td>Medio</td>
+<td>Alto</td>
+<td><strong>Crítico</strong></td>
+</tr>
+<tr>
+<td><strong>Prob. Media</strong></td>
+<td>Bajo</td>
+<td>Medio</td>
+<td>Alto</td>
+</tr>
+<tr>
+<td><strong>Prob. Baja</strong></td>
+<td>Bajo</td>
+<td>Bajo</td>
+<td>Medio</td>
+</tr>
+</tbody>
+</table></div>
+<p>Y para cada riesgo relevante, una de cuatro respuestas: <strong>Evitar · Mitigar · Transferir (seguro, contrato) · Aceptar (conscientemente y por escrito).</strong></p>
+<p><strong>Y no olvides las oportunidades.</strong> La norma habla de "riesgos <em>y oportunidades</em>". La mayoría de las empresas llena la matriz de riesgos y deja las oportunidades vacías. Es un error: la misma incertidumbre que amenaza también abre puertas.</p>
+<h2 class="sec"><span class="sec-num">7.4</span><span>Estructura de la norma (cláusulas 4 a 10)</span></h2>
+<p>Sigue la <strong>Estructura Armonizada (Anexo SL)</strong>, común a ISO 14001, 45001, 27001 — lo que permite integrar sistemas sin duplicar trabajo.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Cl.</th>
+<th>Título</th>
+<th>Qué te pide, en cristiano</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>4</strong></td>
+<td>Contexto de la organización</td>
+<td>Entiende tu entorno (PESTEL), identifica partes interesadas y sus requisitos, define el <strong>alcance</strong> del sistema y tu mapa de procesos</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>Liderazgo</td>
+<td>La alta dirección debe comprometerse de verdad, definir la política de calidad y asignar roles y autoridades</td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td>Planificación</td>
+<td>Aborda riesgos y oportunidades, fija objetivos de calidad medibles con plan de acción, planifica los cambios</td>
+</tr>
+<tr>
+<td><strong>7</strong></td>
+<td>Apoyo</td>
+<td>Recursos, competencia, toma de conciencia, comunicación e <strong>información documentada</strong></td>
+</tr>
+<tr>
+<td><strong>8</strong></td>
+<td>Operación</td>
+<td>El proceso productivo: requisitos del cliente, diseño, compras y proveedores, producción, liberación, control de salidas no conformes</td>
+</tr>
+<tr>
+<td><strong>9</strong></td>
+<td>Evaluación del desempeño</td>
+<td>Seguimiento y medición, <strong>satisfacción del cliente</strong>, análisis de datos, <strong>auditoría interna</strong> y <strong>revisión por la dirección</strong></td>
+</tr>
+<tr>
+<td><strong>10</strong></td>
+<td>Mejora</td>
+<td>No conformidad, acción correctiva y <strong>mejora continua</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Mapa mental:</strong> cláusulas 4–6 = <em>Planificar</em> · 7–8 = <em>Hacer</em> · 9 = <em>Verificar</em> · 10 = <em>Actuar</em>. La norma entera es un PHVA.</p>
+<h3>Información documentada: lo mínimo obligatorio</h3>
+<p>Buena noticia para tu PYME: <strong>desde 2015 no se exige un "Manual de Calidad" ni los seis procedimientos documentados obligatorios de la versión 2008.</strong> Lo que sí se mantiene, entre otros:</p>
+<p><strong>Documentos que debes mantener:</strong>
+- Alcance del sistema de gestión de la calidad
+- Política de calidad
+- Objetivos de calidad
+- La información documentada que la propia organización determine necesaria para la eficacia de sus procesos</p>
+<p><strong>Registros que debes conservar como evidencia:</strong>
+- Competencia del personal · Calibración de equipos de medición · Revisión de requisitos del cliente · Evaluación y selección de proveedores externos · Trazabilidad · Liberación de productos · Salidas no conformes · Resultados de seguimiento y medición · Programa y resultados de auditoría interna · Revisión por la dirección · No conformidades y acciones correctivas</p>
+<blockquote>
+<p><strong>Nota del veterano:</strong> El criterio real es: <em>si mañana renuncia la persona que hace esto, ¿la empresa puede seguir haciéndolo bien?</em> Si la respuesta es no, documéntalo. Si la respuesta es sí, no lo documentes. Un sistema de calidad de una PYME de 30 personas cabe cómodamente en 30 o 40 documentos vivos. Si pasas de 100, alguien te está vendiendo humo.</p>
+</blockquote>
+<h2 class="sec"><span class="sec-num">7.5</span><span>Auditoría interna y revisión por la dirección</span></h2>
+<h3>Auditoría interna (cl. 9.2)</h3>
+<ul>
+<li>La hace personal <strong>competente e imparcial</strong> (nadie audita su propio trabajo).</li>
+<li>Compara la práctica real contra la norma y contra tus propios documentos.</li>
+<li>Genera hallazgos: <strong>no conformidad mayor</strong> (falla sistémica o de un requisito completo), <strong>no conformidad menor</strong> (desviación puntual), <strong>oportunidad de mejora</strong>.</li>
+<li><strong>No es una cacería.</strong> El auditor que busca culpables destruye el sistema, porque la próxima vez le van a esconder los problemas.</li>
+</ul>
+<p><strong>Tu oportunidad:</strong> fórmate como auditor interno. Es un curso de 24 a 40 horas, es barato, y es la credencial que más rápido te sube el sueldo siendo técnico. Vas a auditar procesos que jamás verías desde tu escritorio.</p>
+<h3>Revisión por la dirección (cl. 9.3)</h3>
+<p>Reunión formal, mínimo anual (recomiendo trimestral). Entradas obligatorias: estado de acciones previas, cambios en el contexto, desempeño (satisfacción del cliente, objetivos, procesos, no conformidades, auditorías, proveedores), adecuación de recursos, eficacia de las acciones frente a riesgos, oportunidades de mejora. Salidas: decisiones sobre mejora, cambios al sistema y recursos necesarios.</p>
+<p><strong>Traducción:</strong> es la reunión donde el dueño mira los datos y decide. Si logras institucionalizar esa reunión con acta y compromisos, ya cambiaste la empresa aunque nunca certifiques.</p>
+<h2 class="sec"><span class="sec-num">7.6</span><span>Ruta realista de implementación (12 a 18 meses en una PYME)</span></h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Meses</th>
+<th>Qué se hace</th>
+<th>Señal de que puedes avanzar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0. Decisión</strong></td>
+<td>0</td>
+<td>Compromiso escrito de la dirección. Presupuesto. Un responsable con tiempo asignado</td>
+<td>El dueño asiste a las reuniones</td>
+</tr>
+<tr>
+<td><strong>1. Diagnóstico de brecha</strong></td>
+<td>1–2</td>
+<td>Checklist contra las cláusulas 4–10. ¿Qué ya se hace, aunque no esté escrito?</td>
+<td>Informe de brecha con % de cumplimiento</td>
+</tr>
+<tr>
+<td><strong>2. Diseño</strong></td>
+<td>3–5</td>
+<td>Contexto, partes interesadas, alcance, mapa y fichas de proceso, matriz de riesgos, política y objetivos</td>
+<td>El mapa de procesos está pegado en la pared</td>
+</tr>
+<tr>
+<td><strong>3. Documentación</strong></td>
+<td>5–8</td>
+<td>Solo lo necesario. Lo escribe quien ejecuta</td>
+<td>La gente usa los documentos sin que se lo pidan</td>
+</tr>
+<tr>
+<td><strong>4. Implementación</strong></td>
+<td>6–12</td>
+<td>Formación, registros reales, indicadores corriendo</td>
+<td>Hay 3 meses de datos reales</td>
+</tr>
+<tr>
+<td><strong>5. Verificación</strong></td>
+<td>12–14</td>
+<td>Auditoría interna + revisión por la dirección + acciones correctivas</td>
+<td>Se cerraron no conformidades reales</td>
+</tr>
+<tr>
+<td><strong>6. Certificación</strong> <em>(opcional)</em></td>
+<td>15–18</td>
+<td>Etapa 1 (documental) y Etapa 2 (in situ) con el organismo</td>
+<td>Certificado a 3 años, con auditorías de seguimiento anuales</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Costos a considerar (varían mucho por país y por tamaño):</strong> organismo certificador, formación de auditores internos, horas-persona internas (el costo más grande y el que nadie presupuesta), consultoría opcional, calibración de equipos.</p>
+<p><strong>Beneficio real y honesto:</strong> el certificado abre licitaciones y clientes grandes. Pero el retorno económico viene de otra parte: <strong>menos reprocesos, menos devoluciones, menos dependencia de héroes, decisiones más rápidas.</strong> Vende eso, no el papel.</p>
+<h2 class="sec"><span class="sec-num">7.7</span><span>La familia ISO: qué más existe</span></h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Norma</th>
+<th>Tema</th>
+<th>¿Certificable?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ISO 9001</strong></td>
+<td>Gestión de la calidad</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>ISO 14001</strong></td>
+<td>Gestión ambiental</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>ISO 45001</strong></td>
+<td>Seguridad y salud en el trabajo</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>ISO/IEC 27001</strong></td>
+<td>Seguridad de la información</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>ISO 31000</strong></td>
+<td>Gestión del riesgo</td>
+<td>No — es una guía</td>
+</tr>
+<tr>
+<td><strong>ISO 26000</strong></td>
+<td>Responsabilidad social</td>
+<td>No — es una guía</td>
+</tr>
+<tr>
+<td><strong>ISO 19011</strong></td>
+<td>Directrices para auditar sistemas de gestión</td>
+<td>No — es una guía</td>
+</tr>
+<tr>
+<td><strong>ISO 10002</strong></td>
+<td>Tratamiento de quejas del cliente</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p>Como todas comparten la Estructura Armonizada, <strong>un sistema integrado de gestión</strong> (calidad + ambiente + seguridad) comparte contexto, liderazgo, documentación, auditorías y revisión por la dirección. Se hace una vez y sirve para tres.</p>
+<h2 class="sec"><span class="sec-num">7.8</span><span>Estado actual de la norma (dato que debes conocer)</span></h2>
+<p>La versión vigente al momento de escribir esto es <strong>ISO 9001:2015</strong>. La norma está en revisión: el borrador (DIS) se publicó en agosto de 2025 y la publicación final de la ISO 9001:2026 está prevista para septiembre de 2026, con un período de transición de tres años —hasta septiembre de 2029— para que las organizaciones certificadas se adapten.</p>
+<p>No se trata de una norma completamente nueva sino de una evolución dirigida: los requisitos existentes se aclaran, completan y contextualizan. Los ejes anunciados:</p>
+<ul>
+<li>Sostenibilidad, y en particular la obligación —vigente desde 2024— de evaluar si el cambio climático es un asunto relevante para el sistema de gestión.</li>
+<li>Ampliación de las responsabilidades del liderazgo: la alta dirección deberá demostrar compromiso promoviendo explícitamente una cultura de calidad, integridad y conducta ética.</li>
+<li>Una distinción más clara entre riesgos y oportunidades, con la cláusula 6.1 desglosada en subapartados.</li>
+<li>Mayor foco en digitalización, sostenibilidad, gestión del conocimiento y resiliencia organizacional.</li>
+</ul>
+<p>Como esto puede haber cambiado, <strong>verifica siempre el estado en iso.org o con tu organismo de acreditación antes de tomar decisiones de certificación.</strong> Y aquí una lección profesional: <em>un buen administrador jamás cita una norma de memoria.</em> Va a la fuente.</p>
+<blockquote>
+<p><strong>Consecuencia estratégica para ti:</strong> si vas a implementar el sistema en 2026, hazlo pensando ya en la lógica de la nueva versión —cultura de calidad, ética, riesgos y oportunidades separados, clima—. No te cuesta más y evitas rehacer todo en dos años.</p>
+</blockquote>
+<h2 class="sec"><span class="sec-num">7.9</span><span>Evaluación del Módulo 7</span></h2>
+<p><strong>Entregables:</strong>
+1. Análisis de brecha (<em>gap analysis</em>) de tu empresa contra las cláusulas 4 a 10, con % de cumplimiento por cláusula.
+2. Contexto de la organización + matriz de partes interesadas con sus requisitos.
+3. Matriz de riesgos y oportunidades de los tres procesos clave, con la respuesta definida para cada uno.
+4. Política de calidad redactada (máx. 150 palabras) y 3 objetivos de calidad medibles derivados de ella.
+5. Plan de auditoría interna de un proceso, con lista de verificación.</p>
+<p><strong>Pregunta de reflexión:</strong> El dueño te dice: "Quiero el certificado en 4 meses porque un cliente lo pide". ¿Qué le respondes? Escribe la respuesta real, no la de manual. Incluye: qué es posible, qué riesgos asume, qué costo tiene hacerlo mal, y qué alternativa le ofreces.</p>
+      </div>
+      <div class="pie">
+        <button class="leido" type="button" data-id="m7">
+          <span class="casilla" aria-hidden="true"></span><span class="leido-txt">Marcar como estudiado</span>
+        </button>
+        <a class="arriba" href="#regla">Volver al índice ↑</a>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="bloque bloque--modulo" id="m8">
+  <details class="modulo" data-id="m8">
+    <summary class="placa">
+      <span class="placa-num">08</span>
+      <span class="placa-txt">
+        <span class="placa-fase">Excelencia</span>
+        <span class="placa-titulo">Excelencia operacional: de &quot;funciona&quot; a &quot;clase mundial&quot;</span>
+      </span>
+      <span class="placa-meta">
+        <span class="min">6 min</span>
+        <span class="signo" aria-hidden="true"></span>
+      </span>
+    </summary>
+    <div class="cuerpo">
+      <div class="cinta" aria-hidden="true"></div>
+      <div class="prosa">
+        <blockquote>
+<p>ISO te da consistencia. Lean te da velocidad. Six Sigma te da precisión. TOC te dice <strong>dónde</strong> trabajar.
+Un buen administrador usa las cuatro y no es fanático de ninguna.</p>
+</blockquote>
+<h2 class="sec"><span class="sec-num">8.1</span><span>La secuencia no negociable</span></h2>
+<div class="diagrama"><pre><code>  ESTABILIZAR ──▶ ESTANDARIZAR ──▶ MEDIR ──▶ MEJORAR ──▶ INNOVAR
+   (5S, orden)     (SOP, PHVA)     (KPI)    (kaizen)   (rediseño)
+</code></pre></div>
+<p>Cualquiera que te ofrezca "mejora continua" en una empresa donde no hay estándar te está vendiendo humo. <strong>No se mejora el caos. Se ordena primero.</strong></p>
+<h2 class="sec"><span class="sec-num">8.2</span><span>5S: el cimiento de todo</span></h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>S</th>
+<th>Japonés</th>
+<th>Qué es</th>
+<th>Pregunta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><em>Seiri</em> — Clasificar</td>
+<td>Separar lo necesario de lo innecesario y <strong>eliminar</strong></td>
+<td>¿Lo usé en los últimos 3 meses?</td>
+</tr>
+<tr>
+<td>2</td>
+<td><em>Seiton</em> — Ordenar</td>
+<td>Un lugar para cada cosa, cada cosa en su lugar, rotulado</td>
+<td>¿Un extraño encontraría esto en 30 segundos?</td>
+</tr>
+<tr>
+<td>3</td>
+<td><em>Seiso</em> — Limpiar</td>
+<td>Limpiar es inspeccionar. Se descubren fugas, grietas, desgaste</td>
+<td>¿La limpieza revela problemas?</td>
+</tr>
+<tr>
+<td>4</td>
+<td><em>Seiketsu</em> — Estandarizar</td>
+<td>Fijar cómo se mantienen las tres primeras</td>
+<td>¿Está escrito y visible?</td>
+</tr>
+<tr>
+<td>5</td>
+<td><em>Shitsuke</em> — Disciplina</td>
+<td>Auditoría, hábito, cultura</td>
+<td>¿Se sostiene sin el jefe presente?</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>5S no es "ordenar la bodega".</strong> Es el entrenamiento con el que la organización aprende a sostener un estándar. Si una empresa no puede sostener 5S, <strong>no puede sostener ISO, ni un KPI, ni nada.</strong> Es tu prueba de fuego, y cuesta casi cero.</p>
+<p><strong>Cómo se implementa sin fracasar:</strong> un área piloto pequeña y visible. Foto del antes. Los que trabajan ahí deciden. Foto del después. Auditoría 5S mensual con puntaje. Reconocimiento público. Luego se expande <strong>por contagio, no por decreto.</strong></p>
+<h2 class="sec"><span class="sec-num">8.3</span><span>Lean: el flujo</span></h2>
+<p><strong>Idea central:</strong> el valor lo define el cliente; todo lo demás es desperdicio. Optimiza el <strong>flujo</strong>, no las estaciones.</p>
+<p>Herramientas clave:
+- <strong>VSM (Mapa de la Cadena de Valor):</strong> dibuja el flujo de material e información de un producto, con tiempos de proceso y tiempos de espera. Calcula la <strong>eficiencia de ciclo</strong> = tiempo de valor agregado / tiempo total. En una PYME típica da entre 1% y 10%. Es el gráfico más persuasivo del mundo.
+- <strong>Kanban:</strong> producir solo lo que el siguiente proceso pide (sistema <em>pull</em>). Mata la sobreproducción.
+- <strong>Kaizen:</strong> mejora pequeña, continua, hecha por quien opera. <strong>Cien mejoras del 1% superan a una del 50%, y son irreversibles.</strong>
+- <strong>Trabajo estandarizado:</strong> el mejor método conocido, escrito, hasta que alguien encuentre uno mejor.
+- <strong>SMED:</strong> reducir el tiempo de cambio de formato/herramienta. Permite lotes pequeños, y lotes pequeños = menos inventario = menos CCE.
+- <strong>TPM (Mantenimiento Productivo Total):</strong> el operario cuida su máquina. Se mide con <strong>OEE</strong> = Disponibilidad × Rendimiento × Calidad. Un OEE de 85% es clase mundial; la mayoría de las PYMES está entre 40% y 60% y no lo sabe.</p>
+<h2 class="sec"><span class="sec-num">8.4</span><span>Six Sigma: la variación</span></h2>
+<p><strong>Idea central:</strong> el enemigo no es el promedio malo. Es la <strong>variación</strong>. Un proveedor que entrega en 5 días siempre es mejor que uno que entrega entre 1 y 9 días.</p>
+<p><strong>Ciclo DMAIC:</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Pregunta</th>
+<th>Herramientas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>D</strong>efinir</td>
+<td>¿Cuál es el problema y qué vale?</td>
+<td>Project charter, SIPOC, VOC</td>
+</tr>
+<tr>
+<td><strong>M</strong>edir</td>
+<td>¿Cuál es la línea base real?</td>
+<td>Plan de recolección, capacidad del proceso</td>
+</tr>
+<tr>
+<td><strong>A</strong>nalizar</td>
+<td>¿Cuál es la causa raíz?</td>
+<td>Pareto, Ishikawa, 5 porqués, correlación</td>
+</tr>
+<tr>
+<td><strong>I</strong>mplementar (<em>Improve</em>)</td>
+<td>¿Qué solución y funciona?</td>
+<td>Piloto, DOE, poka-yoke</td>
+</tr>
+<tr>
+<td><strong>C</strong>ontrolar</td>
+<td>¿Cómo evito la regresión?</td>
+<td>Carta de control, estándar, plan de control</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para una PYME, <strong>DMAIC sin estadística avanzada ya es un salto gigante.</strong> Un Pareto bien hecho y un análisis de causa raíz honesto resuelven el 70% de los problemas. No necesitas cinturones negros al inicio: necesitas disciplina.</p>
+<h2 class="sec"><span class="sec-num">8.5</span><span>Teoría de Restricciones (Goldratt): dónde trabajar</span></h2>
+<blockquote>
+<p><strong>"Una hora perdida en el cuello de botella es una hora perdida en todo el sistema. Una hora ganada en un no-cuello de botella es un espejismo."</strong></p>
+</blockquote>
+<p>Los <strong>5 pasos de enfoque</strong>:</p>
+<ol>
+<li><strong>Identificar</strong> la restricción (el recurso más lento; donde se acumula el inventario en proceso).</li>
+<li><strong>Explotar</strong> la restricción (que no pare nunca: que almuerce por turnos, que no procese piezas defectuosas).</li>
+<li><strong>Subordinar</strong> todo lo demás a esa decisión (el resto trabaja al ritmo de la restricción, aunque quede ocioso — <strong>y esto es psicológicamente durísimo de aceptar</strong>).</li>
+<li><strong>Elevar</strong> la restricción (invertir: otra máquina, otro turno, tercerizar).</li>
+<li><strong>Volver al paso 1.</strong> No dejes que la inercia se convierta en la nueva restricción.</li>
+</ol>
+<p><strong>Por qué esto le cambia la vida a una PYME:</strong> el dueño quiere que todos estén ocupados todo el tiempo, porque "si pago, que trabaje". Y así produce montañas de inventario en proceso frente al cuello de botella. TOC le demuestra, con números, que <strong>la eficiencia local destruye el resultado global.</strong> Prepárate: esta conversación es difícil pero es la más rentable que vas a tener.</p>
+<p><strong>Y aplica más allá de la fábrica.</strong> En una empresa de servicios, la restricción suele ser el dueño: todo pasa por su firma. Ahí la solución no es una máquina. Es la matriz de facultades de decisión del Módulo 4.</p>
+<h2 class="sec"><span class="sec-num">8.6</span><span>Modelos de excelencia (el horizonte)</span></h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Modelo</th>
+<th>Origen</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>EFQM</strong></td>
+<td>Europa</td>
+<td>Autoevaluación integral: liderazgo, estrategia, personas, alianzas, procesos → resultados</td>
+</tr>
+<tr>
+<td><strong>Malcolm Baldrige</strong></td>
+<td>EE. UU.</td>
+<td>Criterios de desempeño organizacional</td>
+</tr>
+<tr>
+<td><strong>Premio Deming</strong></td>
+<td>Japón</td>
+<td>Foco en control de calidad total (TQM)</td>
+</tr>
+</tbody>
+</table></div>
+<p>No los necesitas para certificar nada. Los necesitas como <strong>espejo</strong>: sus criterios de autoevaluación son una lista de todo lo que una organización madura tiene. Léelos una vez al año y verás qué te falta.</p>
+<h2 class="sec"><span class="sec-num">8.7</span><span>¿Qué significa "clase mundial" en una PYME?</span></h2>
+<p>No es tener robots. Es esto:</p>
+<ul>
+<li>[ ] La empresa opera igual de bien cuando el dueño está de vacaciones.</li>
+<li>[ ] Los problemas se detectan en el proceso, no por el cliente.</li>
+<li>[ ] Cualquier persona puede decirte cuál es el objetivo del mes y cómo va.</li>
+<li>[ ] Existe un estándar escrito para las 8 tareas críticas, y se sigue.</li>
+<li>[ ] Los indicadores se revisan cada semana y <strong>generan acciones</strong>, no comentarios.</li>
+<li>[ ] Se sabe cuánto cuesta cada producto y cuál gana plata (la mayoría de las PYMES <strong>no lo sabe</strong>).</li>
+<li>[ ] Hay flujo de caja proyectado a 13 semanas.</li>
+<li>[ ] Las malas noticias llegan rápido a la dirección.</li>
+<li>[ ] Alguien fue ascendido en los últimos 12 meses por mérito visible.</li>
+<li>[ ] La empresa mejoró un proceso este mes gracias a la idea de un operario.</li>
+</ul>
+<p>Diez casillas. <strong>Ninguna requiere capital.</strong> Todas requieren disciplina de gestión. Eso es lo que tú vas a instalar.</p>
+<h2 class="sec"><span class="sec-num">8.8</span><span>Evaluación del Módulo 8</span></h2>
+<p><strong>Entregables:</strong>
+1. Implementa 5S en un área piloto. Fotos antes/después, auditoría con puntaje, y el estándar escrito por el equipo.
+2. VSM de un producto o servicio, con eficiencia de ciclo calculada.
+3. Identificación de la restricción del sistema, con evidencia (dónde se acumula el trabajo en proceso), y propuesta de los pasos 2 y 3 de TOC.
+4. Un proyecto DMAIC completo sobre el problema n.º 1 de tu Pareto.
+5. Checklist de "clase mundial" de 8.7, marcado con evidencia.</p>
+      </div>
+      <div class="pie">
+        <button class="leido" type="button" data-id="m8">
+          <span class="casilla" aria-hidden="true"></span><span class="leido-txt">Marcar como estudiado</span>
+        </button>
+        <a class="arriba" href="#regla">Volver al índice ↑</a>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="bloque bloque--modulo" id="m9">
+  <details class="modulo" data-id="m9">
+    <summary class="placa">
+      <span class="placa-num">09</span>
+      <span class="placa-txt">
+        <span class="placa-fase">Cambio</span>
+        <span class="placa-titulo">Gestión del cambio y hoja de ruta</span>
+      </span>
+      <span class="placa-meta">
+        <span class="min">6 min</span>
+        <span class="signo" aria-hidden="true"></span>
+      </span>
+    </summary>
+    <div class="cuerpo">
+      <div class="cinta" aria-hidden="true"></div>
+      <div class="prosa">
+        <blockquote>
+<p><em>"El problema nunca es técnico. Siempre es humano."</em>
+Tu diagnóstico puede ser perfecto y aun así no pasar nada. Este módulo es sobre eso.</p>
+</blockquote>
+<h2 class="sec"><span class="sec-num">9.1</span><span>Por qué fracasan los proyectos de mejora en PYMES</span></h2>
+<p>Las siete causas, en orden de frecuencia:</p>
+<ol>
+<li><strong>El dueño lo apoyó de palabra, no de agenda.</strong> Si no aparece en las reuniones, todos entienden el mensaje.</li>
+<li><strong>Se atacó todo a la vez.</strong> Seis frentes al 30% = cero resultados.</li>
+<li><strong>No hubo línea base.</strong> Nadie pudo demostrar la mejora, así que nadie creyó en ella.</li>
+<li><strong>El practicante escribió los procedimientos.</strong> Se fue y todo volvió atrás.</li>
+<li><strong>Se midió sin cerrar el ciclo.</strong> Se llenaron planillas que nadie miró.</li>
+<li><strong>Se ignoró al informal.</strong> Toda PYME tiene un líder informal con 15 años en la empresa. Si él no se sube, no se sube nadie.</li>
+<li><strong>No hubo victorias tempranas.</strong> La gente perdió la fe antes del mes seis.</li>
+</ol>
+<h2 class="sec"><span class="sec-num">9.2</span><span>Kotter: los 8 pasos</span></h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Qué significa</th>
+<th>Cómo se ve en una PYME</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Crear sentido de urgencia</td>
+<td>Mostrar el costo de no cambiar</td>
+<td>"Perdimos $47.000 en reprocesos este año"</td>
+</tr>
+<tr>
+<td>2. Formar una coalición guía</td>
+<td>3–5 personas con influencia real, no solo jerárquica</td>
+<td>Incluye al líder informal</td>
+</tr>
+<tr>
+<td>3. Crear una visión clara</td>
+<td>Una frase que todos repitan</td>
+<td>"Entregar a tiempo, siempre"</td>
+</tr>
+<tr>
+<td>4. Comunicar la visión</td>
+<td>7 veces, 3 canales</td>
+<td>Reunión, cartelera, uno a uno</td>
+</tr>
+<tr>
+<td>5. Eliminar obstáculos</td>
+<td>Recursos, permisos, personas bloqueadoras</td>
+<td>Aquí el dueño debe respaldarte públicamente</td>
+</tr>
+<tr>
+<td>6. Asegurar triunfos a corto plazo</td>
+<td>Un resultado visible cada 60–90 días</td>
+<td>Y celébralo</td>
+</tr>
+<tr>
+<td>7. Consolidar y seguir</td>
+<td>No declarar victoria antes de tiempo</td>
+<td>El error clásico</td>
+</tr>
+<tr>
+<td>8. Anclar en la cultura</td>
+<td>Cambiar incentivos, ascensos, rituales</td>
+<td>Lo que se mide y se premia</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec"><span class="sec-num">9.3</span><span>ADKAR: el cambio ocurre persona a persona</span></h2>
+<p>Una organización no cambia. <strong>Cambian las personas, una por una.</strong> Cada individuo debe atravesar cinco estados, en orden:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Estado</th>
+<th>Si falla, verás...</th>
+<th>Lo que necesita</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td><em>Awareness</em> — conciencia de la necesidad</td>
+<td>"¿Y para qué cambiar?"</td>
+<td>Información, el porqué</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td><em>Desire</em> — deseo de participar</td>
+<td>"Entiendo, pero no quiero"</td>
+<td>Responder "¿qué gano yo?"</td>
+</tr>
+<tr>
+<td><strong>K</strong></td>
+<td><em>Knowledge</em> — saber cómo</td>
+<td>"Quiero, pero no sé"</td>
+<td>Capacitación</td>
+</tr>
+<tr>
+<td><strong>A</strong></td>
+<td><em>Ability</em> — poder hacerlo</td>
+<td>"Sé, pero no me sale"</td>
+<td>Práctica, coaching, tiempo</td>
+</tr>
+<tr>
+<td><strong>R</strong></td>
+<td><em>Reinforcement</em> — que se sostenga</td>
+<td>Volvieron a lo de antes</td>
+<td>Reconocimiento, medición, consecuencias</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Diagnóstico de resistencia:</strong> cuando alguien se resiste, identifica <strong>en qué letra está atascado.</strong> Si está en la D (deseo), capacitarlo más no sirve de nada — y es justo lo que hace todo el mundo.</p>
+<h2 class="sec"><span class="sec-num">9.4</span><span>El mapa de actores</span></h2>
+<p>Antes de lanzar cualquier iniciativa, ubica a cada persona clave:</p>
+<div class="diagrama"><pre><code>   Alto  │  MANTENER            │  GESTIONAR DE CERCA
+ PODER   │  SATISFECHOS         │  (aliados o bloqueadores decisivos)
+         │                      │
+         ├──────────────────────┼──────────────────────
+   Bajo  │  MONITOREAR          │  MANTENER
+         │                      │  INFORMADOS
+         └──────────────────────┴──────────────────────
+             Bajo                   Alto
+                        INTERÉS
+</code></pre></div>
+<p>Y luego, para cada uno: ¿está a favor, neutral o en contra? ¿Qué necesita para moverse un casillero?</p>
+<blockquote>
+<p><strong>Nota del veterano:</strong> El bloqueador más peligroso no es el que grita en la reunión. Ese es fácil: está a la vista. El peligroso es el que dice "me parece excelente" y luego no hace nada. Se llama <strong>resistencia pasiva</strong> y se combate solo de una forma: <strong>compromisos escritos, públicos, con fecha y con seguimiento en la reunión siguiente.</strong></p>
+</blockquote>
+<h2 class="sec"><span class="sec-num">9.5</span><span>Tu hoja de ruta de 12 meses (plantilla)</span></h2>
+<h3>Fase 1 — Días 0 a 30: Escuchar</h3>
+<ul>
+<li>Recorrido por todas las áreas. Conversaciones informales.</li>
+<li>Bitácora diaria.</li>
+<li>Levantamiento de documentos existentes.</li>
+<li><strong>Un quick win</strong> sin pedir permiso ni recursos.</li>
+<li><strong>Entregable:</strong> nada formal. Confianza construida.</li>
+</ul>
+<h3>Fase 2 — Días 31 a 90: Diagnosticar y estabilizar</h3>
+<ul>
+<li>Diagnóstico financiero (CCE, punto de equilibrio, razones).</li>
+<li>Diagnóstico de procesos (gemba, VSM del proceso crítico).</li>
+<li>Diagnóstico de personas (rotación, eNPS).</li>
+<li>FODA cruzado y posición competitiva.</li>
+<li>5S en un área piloto.</li>
+<li><strong>Entregable:</strong> Informe de diagnóstico (máx. 12 págs.) + Top 5 de hallazgos priorizados.</li>
+<li><strong>Hito de credibilidad:</strong> el flujo de caja a 13 semanas funcionando.</li>
+</ul>
+<h3>Fase 3 — Días 91 a 180: Estandarizar y medir</h3>
+<ul>
+<li>Mapa de procesos nivel 0. Fichas de los 3 procesos clave.</li>
+<li>Matriz de facultades de decisión (libera al dueño).</li>
+<li>Descripciones de cargo de los puestos críticos.</li>
+<li>Los 5 a 8 indicadores, con ficha y responsable.</li>
+<li>Ritual de reunión semanal de indicadores. <strong>Sin excepciones.</strong></li>
+<li>Procedimientos: solo los críticos, escritos por quien ejecuta.</li>
+<li><strong>Entregable:</strong> Tablero de control vivo + estándares publicados.</li>
+</ul>
+<h3>Fase 4 — Días 181 a 365: Mejorar y consolidar</h3>
+<ul>
+<li>Análisis de causa raíz sistemático de las no conformidades.</li>
+<li>Un proyecto DMAIC sobre el problema n.º 1 del Pareto.</li>
+<li>Identificación y explotación de la restricción (TOC).</li>
+<li>Análisis de brecha ISO 9001 y decisión sobre certificación.</li>
+<li>Primera auditoría interna. Primera revisión por la dirección.</li>
+<li>Plan estratégico y OKR del año siguiente, con catchball.</li>
+<li><strong>Entregable:</strong> El sistema de gestión funcionando sin ti.</li>
+</ul>
+<h3>El indicador de tu propio éxito</h3>
+<p><strong>No es cuántos documentos dejaste.</strong>
+Es esto: <em>si mañana desapareces, ¿cuántas de las cosas que instalaste siguen funcionando en seis meses?</em></p>
+<p>Diseña todo pensando en esa pregunta. Cada procedimiento con dueño interno. Cada indicador con responsable interno. Cada reunión con un facilitador que no seas tú. <strong>Tu obra maestra es tu propia prescindibilidad.</strong></p>
+<h2 class="sec"><span class="sec-num">9.6</span><span>Cómo venderle el proyecto al dueño</span></h2>
+<p>Nunca digas "hay que implementar ISO". Di:</p>
+<blockquote>
+<p>"Perdimos $47.000 el año pasado en reprocesos y devoluciones —aquí está el cálculo—. Con tres cambios que no cuestan capital, estimo que recuperamos $30.000 en 12 meses. Necesito 6 horas semanales de Marcos y su respaldo público en una reunión. ¿Lo intentamos con un piloto en despacho durante 8 semanas y evaluamos?"</p>
+</blockquote>
+<p>Los cinco ingredientes de ese párrafo:
+1. <strong>Dolor cuantificado en dinero.</strong>
+2. <strong>Beneficio estimado, conservador.</strong>
+3. <strong>Costo explícito</strong> (y sé honesto: la hora de la gente es cara).
+4. <strong>Petición concreta y pequeña.</strong>
+5. <strong>Salida elegante</strong> (un piloto acotado, con fecha de evaluación).</p>
+<p>Un dueño de PYME no le teme al cambio. Le teme a <strong>perder el control y a que le hagan perder el tiempo.</strong> Un piloto de 8 semanas resuelve ambos miedos.</p>
+<h2 class="sec"><span class="sec-num">9.7</span><span>Evaluación del Módulo 9</span></h2>
+<ol>
+<li>Mapa de actores de tu empresa, con la letra ADKAR en la que está atascado cada uno.</li>
+<li>Un caso de negocio de una página, con los 5 ingredientes de 9.6, para tu proyecto principal.</li>
+<li>Plan de comunicación del cambio: mensaje, audiencia, canal, frecuencia, quién lo dice.</li>
+<li><strong>Reflexión honesta:</strong> ¿qué parte de la resistencia que encontraste fue causada por <em>cómo</em> propusiste el cambio?</li>
+</ol>
+      </div>
+      <div class="pie">
+        <button class="leido" type="button" data-id="m9">
+          <span class="casilla" aria-hidden="true"></span><span class="leido-txt">Marcar como estudiado</span>
+        </button>
+        <a class="arriba" href="#regla">Volver al índice ↑</a>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="bloque bloque--modulo" id="m10">
+  <details class="modulo" data-id="m10">
+    <summary class="placa">
+      <span class="placa-num">10</span>
+      <span class="placa-txt">
+        <span class="placa-fase">Carrera</span>
+        <span class="placa-titulo">Tu carrera</span>
+      </span>
+      <span class="placa-meta">
+        <span class="min">3 min</span>
+        <span class="signo" aria-hidden="true"></span>
+      </span>
+    </summary>
+    <div class="cuerpo">
+      <div class="cinta" aria-hidden="true"></div>
+      <div class="prosa">
+        <h2 class="sec"><span class="sec-num">10.1</span><span>De técnico a ingeniero: qué te va a faltar</span></h2>
+<p>Al técnico le enseñan <strong>cómo se hace</strong>. Al ingeniero le enseñan <strong>por qué y qué pasa si cambio esto</strong>.</p>
+<p>Las cinco brechas que debes cerrar antes o durante la ingeniería:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Brecha</th>
+<th>Por qué importa</th>
+<th>Cómo la cierras ahora</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Estadística</strong></td>
+<td>Sin ella no distingues señal de ruido, ni causa de coincidencia</td>
+<td>Regresión, distribuciones, control estadístico de procesos</td>
+</tr>
+<tr>
+<td><strong>Finanzas corporativas</strong></td>
+<td>VAN, TIR, WACC, costo de capital. Sin esto no evalúas una inversión</td>
+<td>Curso corto + practica con una decisión real de la empresa</td>
+</tr>
+<tr>
+<td><strong>Costos</strong></td>
+<td>Costeo ABC, margen de contribución por producto</td>
+<td>Calcula el margen real de los 5 productos principales</td>
+</tr>
+<tr>
+<td><strong>Investigación de operaciones</strong></td>
+<td>Optimización, colas, inventarios, simulación</td>
+<td>Al menos un modelo de programación lineal resuelto</td>
+</tr>
+<tr>
+<td><strong>Sistemas de información</strong></td>
+<td>Los datos son la materia prima de la gestión</td>
+<td>SQL básico y una tabla dinámica avanzada te ponen por delante del 90%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Y una que no está en ningún plan de estudios: <strong>escribir bien.</strong> Un informe claro de tres páginas vale más que un análisis brillante que nadie entiende. Practica escribir corto.</p>
+<h2 class="sec"><span class="sec-num">10.2</span><span>Tu portafolio de evidencias</span></h2>
+<p>De esta práctica debes salir con una carpeta que contenga:</p>
+<ol>
+<li>Informe de diagnóstico (anonimizado si es confidencial).</li>
+<li>Antes/después de un proceso mejorado, <strong>con números</strong>.</li>
+<li>El tablero de indicadores que diseñaste.</li>
+<li>Un análisis de causa raíz completo.</li>
+<li>Un cálculo financiero que cambió una decisión.</li>
+<li>Fotos de 5S antes/después.</li>
+<li>Tu bitácora (para ti; no la muestres, pero reléela).</li>
+</ol>
+<p><strong>Regla de oro:</strong> cada logro se enuncia como <strong>verbo + métrica + período</strong>. No "colaboré en la mejora de bodega", sino <em>"reduje el ciclo de conversión de efectivo de 107 a 74 días en 6 meses, liberando $84.000 de capital de trabajo."</em> Esa frase te consigue el siguiente trabajo. La otra, no.</p>
+<p><strong>Y pide autorización</strong> para usar los datos. Anonimiza cifras si la empresa lo requiere. Un profesional que filtra información de un antiguo empleador no consigue el segundo trabajo.</p>
+<h2 class="sec"><span class="sec-num">10.3</span><span>Los errores que arruinan carreras jóvenes</span></h2>
+<ol>
+<li><strong>Tener razón ruidosamente.</strong> Estar en lo correcto y ser insoportable es una combinación letal. La razón no se impone: se instala.</li>
+<li><strong>Criticar al antecesor.</strong> Nunca. Nadie contrata a quien habla mal de sus jefes anteriores.</li>
+<li><strong>Prometer plazos para quedar bien.</strong> Promete conservador, entrega antes.</li>
+<li><strong>Confundir actividad con resultado.</strong> Nadie te paga por estar ocupado.</li>
+<li><strong>No pedir ayuda por orgullo.</strong> Preguntar temprano es barato. Preguntar tarde es un desastre.</li>
+<li><strong>Firmar lo que no revisaste.</strong> Tu firma es tu patrimonio.</li>
+<li><strong>Quemar un puente.</strong> El sector es más pequeño de lo que crees. El operario de hoy es el jefe de compras de mañana.</li>
+<li><strong>Olvidar a quién le debes.</strong> El bodeguero que te enseñó cómo funciona el negocio de verdad merece figurar en tus agradecimientos y en tu recuerdo.</li>
+</ol>
+<h2 class="sec"><span class="sec-num">10.4</span><span>Ética profesional (esto no es relleno)</span></h2>
+<ul>
+<li><strong>La contabilidad refleja la realidad, no la conveniencia.</strong></li>
+<li><strong>La seguridad de las personas no se negocia jamás, ni por un pedido urgente.</strong></li>
+<li><strong>Los datos del cliente y del empleado son sagrados.</strong></li>
+<li><strong>Un conflicto de interés se declara antes, no se explica después.</strong></li>
+<li><strong>Si tienes que preguntarte si algo es correcto, ya sabes la respuesta.</strong></li>
+</ul>
+<p>Vas a tener oportunidades de ganar dinero rápido a costa de tu integridad. Todos las tenemos. <strong>La carrera es larga y la reputación se construye una sola vez.</strong> Lo único que realmente vendes, toda la vida, es tu criterio. Si lo devalúas, no te queda nada que ofrecer.</p>
+<h2 class="sec"><span class="sec-num">10.5</span><span>Hábitos que compuestan</span></h2>
+<ul>
+<li>Lee 30 minutos al día. En dos años eres otra persona.</li>
+<li>Aprende a hacer preguntas mejores. La calidad de tu carrera es la calidad de tus preguntas.</li>
+<li>Escribe tus decisiones importantes y la razón. Revísalas en un año. Es la forma más rápida de calibrar el juicio.</li>
+<li>Ten un mentor y sé mentor de alguien. Enseñar es la mejor forma de entender.</li>
+<li>Cuida tu salud y tu gente. Un ejecutivo brillante y solo es un fracaso caro.</li>
+</ul>
+      </div>
+      <div class="pie">
+        <button class="leido" type="button" data-id="m10">
+          <span class="casilla" aria-hidden="true"></span><span class="leido-txt">Marcar como estudiado</span>
+        </button>
+        <a class="arriba" href="#regla">Volver al índice ↑</a>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="bloque bloque--final" id="final">
+  <details class="modulo" data-id="final">
+    <summary class="placa">
+      <span class="placa-num">★</span>
+      <span class="placa-txt">
+        <span class="placa-fase">Proyecto integrador</span>
+        <span class="placa-titulo">Evaluación final del curso</span>
+      </span>
+      <span class="placa-meta">
+        <span class="min">3 min</span>
+        <span class="signo" aria-hidden="true"></span>
+      </span>
+    </summary>
+    <div class="cuerpo">
+      <div class="cinta" aria-hidden="true"></div>
+      <div class="prosa">
+        <h2 class="sec sec-plain"><span>Proyecto integrador</span></h2>
+<p><strong>Entregable:</strong> <em>Plan de Transformación Organizacional</em> para tu empresa. Máximo 30 páginas + anexos.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Componente</th>
+<th>Peso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Diagnóstico integral (entorno, estrategia, operación, finanzas, personas) con evidencia</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Determinación del nivel de madurez actual, justificado</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Planeación: filosofía, posición competitiva, 3 objetivos con OKR</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Organización: mapa de procesos, organigrama, facultades de decisión, RACI</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Sistema de control: 5–8 indicadores con ficha, mapa estratégico BSC</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Análisis de brecha ISO 9001 y matriz de riesgos y oportunidades</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Hoja de ruta a 12 meses con hitos, responsables y recursos</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Caso de negocio con impacto financiero estimado</td>
+<td>10%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 class="sec sec-plain"><span>Rúbrica global</span></h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Descriptor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 — Insuficiente</strong></td>
+<td>Aplica formatos. Copia plantillas. Sin evidencia propia</td>
+</tr>
+<tr>
+<td><strong>2 — Básico</strong></td>
+<td>Usa las herramientas correctamente pero de forma desconectada entre sí</td>
+</tr>
+<tr>
+<td><strong>3 — Competente</strong></td>
+<td>Las herramientas se conectan: el diagnóstico explica los objetivos, los objetivos explican los indicadores</td>
+</tr>
+<tr>
+<td><strong>4 — Destacado</strong></td>
+<td>Cuantifica el impacto en $, prioriza con criterio y demuestra comprensión del factor humano y político</td>
+</tr>
+<tr>
+<td><strong>5 — Excelencia</strong></td>
+<td>El plan se ejecutó (aunque sea parcialmente), se midió, y hay evidencia de resultados. Y la empresa lo siguió usando después de que te fuiste</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El nivel 5 no depende de tu inteligencia. Depende de tu capacidad para hacer que otros quieran hacerlo.</strong> Ese es todo el oficio.</p>
+      </div>
+      <div class="pie">
+        <button class="leido" type="button" data-id="final">
+          <span class="casilla" aria-hidden="true"></span><span class="leido-txt">Marcar como estudiado</span>
+        </button>
+        <a class="arriba" href="#regla">Volver al índice ↑</a>
+      </div>
+    </div>
+  </details>
+</article>
+<article class="bloque bloque--anexos" id="anexos">
+  <details class="modulo" data-id="anexos">
+    <summary class="placa">
+      <span class="placa-num">A–G</span>
+      <span class="placa-txt">
+        <span class="placa-fase">Consulta permanente</span>
+        <span class="placa-titulo">Anexos: herramientas listas para usar</span>
+      </span>
+      <span class="placa-meta">
+        <span class="min">7 min</span>
+        <span class="signo" aria-hidden="true"></span>
+      </span>
+    </summary>
+    <div class="cuerpo">
+      <div class="cinta" aria-hidden="true"></div>
+      <div class="prosa">
+        <h2 class="sec sec-anexo"><span class="sec-num">A</span><span>20 preguntas para tu primera reunión con el dueño</span></h2>
+<p><strong>Sobre el negocio</strong>
+1. Si tuviera que explicarle el negocio a un niño, ¿qué le diría?
+2. ¿Por qué le compra a usted su mejor cliente y no a la competencia?
+3. ¿Cuál de sus productos gana más plata? ¿Cómo lo sabe?
+4. ¿Qué porcentaje de las ventas está en su mayor cliente?
+5. ¿Cuál fue su mejor decisión en los últimos cinco años? ¿Y la peor?</p>
+<p><strong>Sobre la operación</strong>
+6. ¿Qué es lo que más se repite como problema?
+7. ¿Qué pasa aquí cuando usted se va dos semanas de vacaciones?
+8. ¿Cuál es el cuello de botella de la operación?
+9. ¿Cuánto tarda un pedido desde que entra hasta que se despacha?
+10. ¿Cuántas devoluciones o reclamos tuvo el mes pasado?</p>
+<p><strong>Sobre las finanzas</strong>
+11. ¿Cuánto vende al mes y cuánto necesita vender para no perder?
+12. ¿Cuántos días tarda en cobrar? ¿Y en pagar?
+13. ¿Cuánto tiene en inventario? ¿Cuánto de eso no ha rotado en un año?
+14. ¿Cuántas semanas puede operar si mañana se detienen las ventas?</p>
+<p><strong>Sobre la gente</strong>
+15. ¿Quién es la persona que más falta le haría si renunciara mañana?
+16. ¿Cuántas personas se fueron el año pasado? ¿Por qué?
+17. ¿Quién toma las decisiones cuando usted no está?
+18. ¿A quién ascendió por última vez y por qué?</p>
+<p><strong>Sobre el futuro</strong>
+19. ¿Dónde quiere ver la empresa en cinco años? ¿Y a usted?
+20. Si le diera una varita mágica para arreglar una sola cosa, ¿cuál sería?</p>
+<blockquote>
+<p>La pregunta 20 es la más importante. Es donde el dueño te dice, sin saberlo, dónde le duele. Empieza tu proyecto ahí.</p>
+</blockquote>
+<h2 class="sec sec-anexo"><span class="sec-num">B</span><span>Checklist de diagnóstico rápido (60 puntos)</span></h2>
+<p><strong>Estrategia</strong> (marca lo que existe y funciona)
+- [ ] Misión conocida por todos, no solo colgada
+- [ ] Sabe quién es su cliente ideal y quién no lo es
+- [ ] Ventaja competitiva articulable en una frase
+- [ ] No depende de un cliente que sea &gt;25% de las ventas
+- [ ] Conoce a sus 3 competidores y sus precios</p>
+<p><strong>Finanzas</strong>
+- [ ] Estados financieros mensuales, no anuales
+- [ ] Conoce su punto de equilibrio
+- [ ] Flujo de caja proyectado
+- [ ] Conoce el margen por producto/servicio
+- [ ] Aging de cuentas por cobrar actualizado
+- [ ] Separación entre gastos de la empresa y del dueño</p>
+<p><strong>Procesos</strong>
+- [ ] Los procesos críticos están escritos
+- [ ] Existe un mapa de procesos
+- [ ] Se mide el tiempo de ciclo del proceso principal
+- [ ] Los errores se registran
+- [ ] Hay control de inventario con exactitud conocida
+- [ ] Hay mantenimiento preventivo, no solo correctivo</p>
+<p><strong>Personas</strong>
+- [ ] Organigrama actualizado y real
+- [ ] Descripciones de cargo con indicadores
+- [ ] Alguien puede reemplazar a cada persona clave
+- [ ] Hay inducción para el que entra
+- [ ] Se mide rotación y ausentismo
+- [ ] Existe alguna conversación formal de desempeño</p>
+<p><strong>Control</strong>
+- [ ] Existen indicadores revisados semanalmente
+- [ ] Las reuniones tienen agenda y acta
+- [ ] Los compromisos se revisan en la reunión siguiente
+- [ ] Las quejas de clientes se registran y analizan
+- [ ] Alguien distinto del que maneja la plata la registra</p>
+<p><strong>Regla de lectura:</strong> menos de 12 marcas → nivel 1 de madurez (caótico). 12–20 → nivel 2. 21–26 → nivel 3. Más de 26 → nivel 4, y felicítalos.</p>
+<h2 class="sec sec-anexo"><span class="sec-num">C</span><span>Plantilla de acta de reunión (una página)</span></h2>
+<div class="diagrama"><pre><code>REUNIÓN: ______________  FECHA: ______  HORA INICIO/FIN: ______
+FACILITADOR: __________  ASISTENTES: _______________________
+
+1. REVISIÓN DE COMPROMISOS ANTERIORES
+   | Compromiso | Responsable | Fecha | Estado (✔ / ✖ / En curso) |
+
+2. TEMAS TRATADOS (solo lo decidido, no la discusión)
+
+3. DECISIONES TOMADAS
+   | Decisión | Fundamento | Quién decidió |
+
+4. NUEVOS COMPROMISOS
+   | QUÉ (verbo + entregable) | QUIÉN (una persona) | CUÁNDO (fecha) |
+
+5. TEMAS PENDIENTES PARA LA PRÓXIMA
+</code></pre></div>
+<p><strong>Reglas:</strong> un solo responsable por compromiso. Fecha exacta, no "la próxima semana". El acta se envía dentro de 24 horas. Si no hay acta, la reunión no ocurrió.</p>
+<h2 class="sec sec-anexo"><span class="sec-num">D</span><span>Ficha de indicador (plantilla)</span></h2>
+<div class="diagrama"><pre><code>NOMBRE DEL INDICADOR: ______________________________
+PROCESO AL QUE PERTENECE: __________________________
+TIPO:  ☐ Resultado (lagging)   ☐ Guía (leading)
+OBJETIVO ESTRATÉGICO QUE APOYA: ____________________
+
+DEFINICIÓN OPERATIVA (qué cuenta y qué no cuenta):
+____________________________________________________
+
+FÓRMULA EXACTA: ____________________________________
+UNIDAD: _______   FRECUENCIA DE MEDICIÓN: ___________
+FUENTE DEL DATO: ___________________________________
+RESPONSABLE DEL DATO: ______________________________
+RESPONSABLE DEL RESULTADO: _________________________
+
+LÍNEA BASE: ______   META: ______   UMBRAL DE ALERTA: ______
+
+INDICADOR DE TENSIÓN (el que evita que se manipule):
+____________________________________________________
+
+QUÉ SE HACE SI SE DESVÍA:
+____________________________________________________
+</code></pre></div>
+<h2 class="sec sec-anexo"><span class="sec-num">E</span><span>Formato de no conformidad y acción correctiva</span></h2>
+<div class="diagrama"><pre><code>N.º ___   FECHA ___   DETECTADA POR ___   PROCESO ___
+ORIGEN: ☐ Cliente ☐ Auditoría interna ☐ Proceso ☐ Proveedor
+
+1. DESCRIPCIÓN DEL HECHO (qué se observó, sin interpretar)
+2. REQUISITO INCUMPLIDO (norma, procedimiento, especificación)
+3. CORRECCIÓN INMEDIATA (contención) — quién / cuándo
+4. ANÁLISIS DE CAUSA RAÍZ (5 porqués o Ishikawa) — adjuntar
+5. CAUSA RAÍZ IDENTIFICADA (debe ser sistémica, no una persona)
+6. ACCIÓN CORRECTIVA (elimina la causa) — quién / cuándo
+7. VERIFICACIÓN DE EFICACIA — fecha de revisión / criterio / resultado
+8. ESTANDARIZACIÓN (¿qué documento o control se actualizó?)
+9. ¿APLICA A OTROS PROCESOS? (efecto horizontal)
+CIERRE: fecha ___  responsable ___  ¿eficaz? ☐ Sí ☐ No
+</code></pre></div>
+<p><strong>El campo 7 es el que casi nadie completa.</strong> Una acción correctiva sin verificación de eficacia es una intención, no una acción.</p>
+<h2 class="sec sec-anexo"><span class="sec-num">F</span><span>Fórmulas de bolsillo</span></h2>
+<div class="diagrama"><pre><code>Punto de equilibrio (u) = Costos Fijos / (Precio − Costo variable unitario)
+Margen de contribución % = (Precio − CVu) / Precio
+Margen de seguridad % = (Ventas reales − PE) / Ventas reales
+
+CCE = Días de inventario + Días de cobro − Días de pago
+Días de inventario = (Inventario promedio / Costo de ventas) × 365
+Días de cobro      = (Cuentas por cobrar / Ventas) × 365
+Días de pago       = (Cuentas por pagar / Compras) × 365
+
+Punto de reorden = (Demanda diaria × Lead time) + Stock de seguridad
+Rotación de inventario = Costo de ventas / Inventario promedio
+Exactitud de inventario % = Ítems correctos / Ítems contados
+
+OEE = Disponibilidad × Rendimiento × Calidad
+OTIF % = Pedidos completos y a tiempo / Pedidos totales
+Eficiencia de ciclo = Tiempo de valor agregado / Tiempo total del ciclo
+
+Rotación de personal % = (Salidas del período / Dotación promedio) × 100
+eNPS = % Promotores (9-10) − % Detractores (0-6)
+
+ROE = Utilidad neta / Patrimonio
+ROA = Utilidad neta / Activo total
+Prueba ácida = (Activo corriente − Inventario) / Pasivo corriente
+Cobertura de intereses = EBIT / Gastos financieros
+</code></pre></div>
+<h2 class="sec sec-anexo"><span class="sec-num">G</span><span>Biblioteca esencial (en orden de lectura)</span></h2>
+<p><strong>Para empezar (primeros 6 meses)</strong>
+1. <em>La Meta</em> — Eliyahu Goldratt. Novela. Vas a entender restricciones para siempre.
+2. <em>El Objetivo del Negocio / The Effective Executive</em> — Peter Drucker. Sobre decidir y priorizar.
+3. <em>Cómo ganar amigos e influir sobre las personas</em> — Dale Carnegie. Anticuado y sigue siendo cierto.</p>
+<p><strong>Para profundizar</strong>
+4. <em>Out of the Crisis</em> — W. Edwards Deming. Duro, incómodo, transformador.
+5. <em>Estrategia Competitiva</em> — Michael Porter.
+6. <em>Toyota Production System</em> — Taiichi Ohno. O <em>Lean Thinking</em> de Womack y Jones.
+7. <em>The Balanced Scorecard</em> — Kaplan y Norton.
+8. <em>Las cinco disfunciones de un equipo</em> — Patrick Lencioni.</p>
+<p><strong>Para el largo plazo</strong>
+9. <em>Pensar rápido, pensar despacio</em> — Daniel Kahneman. Sobre tus propios sesgos.
+10. <em>Buen a Grandioso (Good to Great)</em> — Jim Collins.
+11. <em>Medir lo que importa</em> — John Doerr (OKR).
+12. <em>Antifrágil</em> — Nassim Taleb. Para desconfiar de tus propios modelos.</p>
+<p><strong>Documentos técnicos:</strong> ISO 9000 (vocabulario), ISO 9001 (requisitos), ISO 9004 (gestión para el éxito sostenido), ISO 19011 (auditoría). Cómpralos o accede vía biblioteca universitaria. <strong>No uses resúmenes de blogs para trabajar: usa la norma.</strong></p>
+      </div>
+      <div class="pie">
+        <button class="leido" type="button" data-id="anexos">
+          <span class="casilla" aria-hidden="true"></span><span class="leido-txt">Marcar como estudiado</span>
+        </button>
+        <a class="arriba" href="#regla">Volver al índice ↑</a>
+      </div>
+    </div>
+  </details>
+</article>
+  </main>
+
+  <section class="cierre">
+    <p class="rotulo">Cierre — Lo que de verdad quiero que te lleves</p>
+    <div class="prosa" style="padding:0;max-width:70ch"><p>Colega, si olvidas todo lo demás, quédate con esto:</p>
+<p><strong>1. La administración es un oficio moral.</strong> Detrás de cada indicador hay una persona cuyo sueldo, tiempo y dignidad dependen de tus decisiones. El día que un número te importe más que eso, cambiaste de profesión sin darte cuenta.</p>
+<p><strong>2. Los datos no convencen. Las relaciones convencen.</strong> Los datos son necesarios pero no suficientes. Nadie cambia porque tu Excel tenga razón. Cambian porque confían en ti.</p>
+<p><strong>3. La disciplina vence al talento.</strong> La empresa clase mundial no es la que tuvo la mejor idea. Es la que hizo bien las cosas aburridas durante mucho tiempo: la reunión del lunes, el indicador actualizado, el acta enviada, el compromiso cumplido. Siempre.</p>
+<p><strong>4. Sé el que cierra el ciclo.</strong> La mayoría de la gente empieza cosas. Muy pocos las terminan y verifican. En esa brecha vas a construir toda tu reputación profesional.</p>
+<p><strong>5. Prescindibilidad es maestría.</strong> Un mal administrador se hace indispensable. Un buen administrador construye sistemas que funcionan sin él, y por eso puede ascender.</p>
+<p>Vas a llegar a esa PYME y vas a ver un desorden que te va a dar vértigo. También vas a ver a un dueño que construyó algo real con sus manos, y a un grupo de personas que se levantan temprano cada día. Trátalos con respeto. Aprende de ellos antes de enseñarles.</p>
+<p>Y cuando en unos años seas tú el que dirige, acuérdate de escribirle esto a otro.</p>
+<p>Nos vemos arriba.</p>
+<hr />
+<p><em>Este documento es material formativo. Los marcos y normas citados deben verificarse en sus fuentes oficiales antes de tomar decisiones de certificación, inversión o cumplimiento legal. Las decisiones financieras, tributarias y laborales concretas requieren asesoría profesional específica en tu jurisdicción.</em></p></div>
+  </section>
+
+  <p class="creditos">Fin del manual · Estudia, aplica, mide, mejora</p>
+</div>
+<script>
+const bloques=[...document.querySelectorAll('.modulo')];
+const chips=[...document.querySelectorAll('.chip')];
+const relleno=document.querySelector('.relleno');
+const marcador=document.querySelector('.medidor b');
+const hechos=new Set();
+
+function pintar(){
+  const p=Math.round(hechos.size/bloques.length*100);
+  relleno.style.width=p+'%';
+  marcador.textContent=hechos.size+' / '+bloques.length+' · '+p+'%';
+  document.querySelector('.medidor').setAttribute('aria-valuenow',p);
+}
+document.querySelectorAll('.leido').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const d=document.querySelector('.modulo[data-id="'+b.dataset.id+'"]');
+    const chip=chips.find(c=>c.dataset.target===b.dataset.id);
+    if(d.hasAttribute('hecho')){d.removeAttribute('hecho');chip.classList.remove('hecho');hechos.delete(b.dataset.id);
+      b.querySelector('.leido-txt').textContent='Marcar como estudiado';}
+    else{d.setAttribute('hecho','');chip.classList.add('hecho');hechos.add(b.dataset.id);
+      b.querySelector('.leido-txt').textContent='Estudiado';}
+    pintar();
+  });
+});
+chips.forEach(c=>{
+  c.addEventListener('click',()=>{
+    const d=document.querySelector('.modulo[data-id="'+c.dataset.target+'"]');
+    d.open=true;
+    chips.forEach(x=>x.classList.remove('activo'));
+    c.classList.add('activo');
+    setTimeout(()=>document.getElementById(c.dataset.target).scrollIntoView({block:'start'}),60);
+  });
+});
+document.getElementById('abrir').addEventListener('click',()=>bloques.forEach(d=>d.open=true));
+document.getElementById('cerrar').addEventListener('click',()=>{
+  bloques.forEach(d=>d.open=false);
+  document.getElementById('regla').scrollIntoView({block:'start'});
+});
+addEventListener('beforeprint',()=>bloques.forEach(d=>d.open=true));
+pintar();
+</script>
+</body>
+</html>
